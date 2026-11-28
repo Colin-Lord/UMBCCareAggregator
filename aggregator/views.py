@@ -36,18 +36,23 @@ def data(request):
         uploaded = request.FILES.get("csv_file")
 
         if uploaded:
-            try:
-                records = process_upload(uploaded)
-                if validate_data(records, request.user): #validate data
-                    print("Data is valid!")
+            if not request.user.office:
+                messages.error(
+                    request,
+                    "Your account is not assigned to an office. Contact an administrator before uploading data.",
+                )
+            else:
+                try:
+                    records = process_upload(uploaded)
+                    if validate_data(records, request.user): #validate data
+                        print("Data is valid!")
 
-                    #TODO Convert data into models on the database if valid
-                    data_to_model(records, request.user)
-                    
+                        #TODO Convert data into models on the database if valid
+                        data_to_model(records, request.user)
 
-            # TODO: make this code display an error message on the Data page
-            except (ValueError, UnicodeDecodeError) as e:
-                print(f"Upload error: {e}")
+                # TODO: make this code display an error message on the Data page
+                except (ValueError, UnicodeDecodeError) as e:
+                    print(f"Upload error: {e}")
 
     return render(request, "aggregator/data.html")
 
