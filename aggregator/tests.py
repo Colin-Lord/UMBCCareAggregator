@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
-from .models import CSVFile
+from .models import CSVFile, Office, User
 
 
 class DataUploadTests(TestCase):
@@ -31,3 +31,43 @@ class DataUploadTests(TestCase):
             "Your account is not assigned to an office. Contact an administrator before uploading data.",
         )
         self.assertFalse(CSVFile.objects.exists())
+
+
+class OfficeAssignmentTests(TestCase):
+    def setUp(self):
+        self.office = Office.objects.create(name="Retriever CARE")
+        self.account = User.objects.create_user(
+            username="staff",
+            email="staff@example.com",
+            password="test-password",
+        )
+
+    def test_superuser_can_assign_user_to_office(self):
+        admin = User.objects.create_superuser(
+            username="admin",
+            email="admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(admin)
+
+        response = self.client.post(
+            reverse("office"),
+            {"user_id": self.account.pk, "office_id": self.office.pk},
+        )
+
+        self.assertRedirects(response, reverse("office"))
+        self.account.refresh_from_db()
+        self.assertEqual(self.account.office, self.office)
+
+    def test_non_superuser_cannot_assign_user_to_office(self):
+        self.client.force_login(self.account)
+
+        response = self.client.post(
+            reverse("office"),
+            {"user_id": self.account.pk, "office_id": self.office.pk},
+            follow=True,
+        )
+
+        self.assertContains(response, "Only administrators can assign users to an office.")
+        self.account.refresh_from_db()
+        self.assertIsNone(self.account.office)
