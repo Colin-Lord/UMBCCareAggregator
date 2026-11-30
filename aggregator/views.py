@@ -1,17 +1,14 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
-from csv import DictReader, DictWriter
+from csv import DictReader
 from json import loads
 from aggregator.models import CSVFile, DataRecord, MetricValue, User, Office, Metric
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from datetime import datetime
+from .visuals import *
 
 # Create your views here.
-def index(request):
-    return HttpResponse("Hello, world. You're at the aggregator index.")
-
 def home(request):
     return render(request, "aggregator/home.html")
 
@@ -28,8 +25,54 @@ def contact(request):
 def contact_success(request):
     return render(request, "aggregator/contact_success.html")
 
+@login_required
 def dashboard(request):
-    return render(request, "aggregator/dashboard.html")
+
+    # Get all metric values belonging to the user's office
+    records = MetricValue.objects.none()
+
+    if request.user.office:
+        records = MetricValue.objects.filter(
+            data_record__csv_file__office=request.user.office
+        )
+
+    # Get selected filters from dashboard.html
+    student_level = request.GET.get("student_level")
+    start_date = request.GET.get("start_date")
+    end_date = request.GET.get("end_date")
+
+    # Apply student level filter
+    if student_level:
+        records = records.filter(
+            data_record__student_level=student_level
+        )
+
+    # Apply date filters
+    if start_date:
+        records = records.filter(
+            data_record__period_start__gte=parse_date(start_date)
+        )
+
+    if end_date:
+        records = records.filter(
+            data_record__period_end__lte=parse_date(end_date)
+        )
+
+    # Generate visualizations
+    bar_chart = generate_bar_chart(records)
+
+    context = {
+        "bar_chart": bar_chart,
+        "student_level": student_level,
+        "start_date": start_date,
+        "end_date": end_date,
+    }
+
+    return render(
+        request,
+        "aggregator/dashboard.html",
+        context
+    )
 
 @login_required
 def data(request):
