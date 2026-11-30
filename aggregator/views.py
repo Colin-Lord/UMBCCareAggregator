@@ -109,6 +109,7 @@ def office(request):
                     request,
                     f"{account.username} was assigned to {selected_office.name}.",
                 )
+                return redirect("office")
 
     members = User.objects.filter(office=request.user.office)
     context = {"members": members}
