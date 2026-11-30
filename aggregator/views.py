@@ -82,11 +82,38 @@ def upload_record(request):
 
 @login_required
 def office(request):
-    members = User.objects.filter(
-        office=request.user.office
-    )
+    if request.method == "POST":
+        if not request.user.is_superuser:
+            messages.error(request, "Only administrators can assign users to an office.")
+            return redirect("office")
 
-    return render(request, "aggregator/office.html", {"members": members})
+        user_id = request.POST.get("user_id", "")
+        office_id = request.POST.get("office_id", "")
+        if not user_id.isdecimal() or not office_id.isdecimal():
+            messages.error(request, "Choose a valid user and office.")
+        else:
+            account = User.objects.filter(pk=int(user_id)).first()
+            selected_office = Office.objects.filter(pk=int(office_id)).first()
+
+            if account is None or selected_office is None:
+                messages.error(request, "The selected user or office could not be found.")
+            else:
+                account.office = selected_office
+                account.save(update_fields=["office"])
+                messages.success(
+                    request,
+                    f"{account.username} was assigned to {selected_office.name}.",
+                )
+
+    members = User.objects.filter(office=request.user.office)
+    context = {"members": members}
+    if request.user.is_superuser:
+        context.update({
+            "assignable_users": User.objects.all().order_by("username"),
+            "offices": Office.objects.all().order_by("name"),
+        })
+
+    return render(request, "aggregator/office.html", context)
 
 def login(request):
     return render(request, "accounts/login.html")
