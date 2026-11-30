@@ -5,7 +5,8 @@ from json import loads
 from aggregator.models import CSVFile, DataRecord, MetricValue, User, Office, Metric
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .models import Office, User, CSVFile, DataRecord, Metric, MetricValue
+from django.db import transaction
+from datetime import datetime
 
 # Create your views here.
 def index(request):
@@ -36,23 +37,18 @@ def data(request):
         uploaded = request.FILES.get("csv_file")
 
         if uploaded:
-            if not request.user.office:
-                messages.error(
-                    request,
-                    "Your account is not assigned to an office. Contact an administrator before uploading data.",
-                )
-            else:
-                try:
-                    records = process_upload(uploaded)
-                    if validate_data(records, request.user): #validate data
-                        print("Data is valid!")
+            try:
+                records = process_upload(uploaded)
+                if validate_data(records, request.user): #validate data
+                    print("Data is valid!")
 
-                        #TODO Convert data into models on the database if valid
-                        data_to_model(records, request.user)
+                    #TODO Convert data into models on the database if valid
+                    data_to_model(records, request.user, uploaded.name)
+                    
 
-                # TODO: make this code display an error message on the Data page
-                except (ValueError, UnicodeDecodeError) as e:
-                    print(f"Upload error: {e}")
+            # TODO: make this code display an error message on the Data page
+            except (ValueError, UnicodeDecodeError) as e:
+                print(f"Upload error: {e}")
 
     return render(request, "aggregator/data.html")
 
@@ -84,7 +80,7 @@ def upload_record(request):
     }
     return render(request, "aggregator/record.html", context)
 
-
+@login_required
 def office(request):
     members = User.objects.filter(
         office=request.user.office
@@ -95,6 +91,7 @@ def office(request):
 def login(request):
     return render(request, "accounts/login.html")
 
+@login_required
 def users(request):
 
     # deal with user deletion or level editing if submit was pressed
@@ -157,8 +154,153 @@ def process_upload(uploaded):
 
     else:
         raise ValueError("Unsupported file type")
+    
+
+"""
+def TEST_setup_models(user):
+    #this function is only used to setup tables in order to test data validation
+    #use `python manage.py flush` before this to clear all data
+
+    #create office and assign to logged in user
+    new_office = Office(name = "Retriever Essentials")
+    new_office.save()
+    user.office = new_office
+    user.save()
+
+    users_office = user.office
+
+    #create metrics and assign to user's  office
+    metrics_to_add = ["record_id","office_id","office_name","period_start","period_end","student_level","metric","value","unit"]
+    for metric_o_o in metrics_to_add:
+        new_metric = Metric(name=metric_o_o)
+        new_metric.save()
+        new_metric.offices.set([users_office])
 
 
+#TODO make it so the standard columns (record_id, office_id, etc) aren't treated as office specific metrics.
+#TODO essentially only check if the value in the metric column matches a metric in that office
+
+#TODO the current way this validates is not correct
+"""
+
+@transaction.atomic
+def data_to_model(data, user, filename):
+    #this function should only be called if data is already validated
+
+    # Create CSV file object
+    new_file = CSVFile(
+        filename=filename,
+        office=user.office,
+        user=user
+    )
+    new_file.save()
+
+    # Retrieve office metrics once
+    office_metrics = {
+        metric.name: metric
+        for metric in user.office.metrics.all()
+    }
+
+    for record in data:
+
+        # Create data record
+        new_record = DataRecord(
+            period_start = parse_date(record["period_start"]),
+            period_end = parse_date(record["period_end"]),
+            student_level=record["student_level"],
+            csv_file=new_file
+        )
+        new_record.save()
+
+        # Retrieve corresponding metric
+        assign_metric = office_metrics[record["metric"]]
+
+        # Create metric value
+        new_value = MetricValue(
+            value=float(record["value"]),
+            unit=record["unit"],
+            data_record=new_record,
+            metric=assign_metric
+        )
+        new_value.save()
+
+    print(new_file.filename + " saved!")
+
+#####################################################################
+# HELPER FUNCTIONS
+def parse_date(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        return datetime.strptime(value, "%m/%d/%Y").date()
+
+def validate_data(data, user):
+    if not user.office:
+        return False
+
+    required_columns = [
+        "record_id",
+        "office_id",
+        "office_name",
+        "period_start",
+        "period_end",
+        "student_level",
+        "metric",
+        "value",
+        "unit"
+    ]
+
+    office_metrics = list(
+        user.office.metrics.values_list("name", flat=True)
+    )
+
+    for record in data:
+
+        # Validate required columns
+        for column in required_columns:
+            if column not in record:
+                print("INVALID DATA. Missing column:", column)
+                return False
+
+        # Validate office
+        if record["office_name"] != user.office.name:
+            print("INVALID DATA. Incorrect office")
+            return False
+
+        # Validate metric
+        if record["metric"] not in office_metrics:
+            print("INVALID DATA. Incorrect metric")
+            return False
+
+        # Validate unit
+        if record["unit"] != METRIC_UNITS.get(record["metric"]):
+            print("INVALID DATA. Incorrect unit")
+            return False
+
+    return True
+
+######################################################################
+# SETUP FUNCTIONS
+# run this function in python manage.py shell after running from aggregator.views import setup_office_metrics in shell
+def setup_office_metrics():
+    for office_name, metrics in OFFICE_METRICS.items():
+
+        # Create office if it doesn't exist
+        office, created = Office.objects.get_or_create(
+            name=office_name
+        )
+
+        # Create metrics and associate them with the office
+        for metric_name in metrics:
+            metric, created = Metric.objects.get_or_create(
+                name=metric_name
+            )
+
+            metric.offices.add(office)
+
+
+##############################################################
+# CONSTANTS
 # used to show metrics for the individual data upload
 OFFICE_METRICS = {
     "Retriever Essentials": {
@@ -226,77 +368,3 @@ METRIC_UNITS = {
     "professional_development_workshops": "workshops",
     "graduate_student_events_hosted": "events",
 }
-
-
-def TEST_setup_models(user):
-    #this function is only used to setup tables in order to test data validation
-    #use `python manage.py flush` before this to clear all data
-
-    #create office and assign to logged in user
-    new_office = Office(name = "Retriever Essentials")
-    new_office.save()
-    user.office = new_office
-    user.save()
-
-    users_office = user.office
-
-    #create metrics and assign to user's  office
-    metrics_to_add = ["record_id","office_id","office_name","period_start","period_end","student_level","metric","value","unit"]
-    for metric_o_o in metrics_to_add:
-        new_metric = Metric(name=metric_o_o)
-        new_metric.save()
-        new_metric.offices.set([users_office])
-
-
-#TODO make it so the standard columns (record_id, office_id, etc) aren't treated as office specific metrics.
-#TODO essentially only check if the value in the metric column matches a metric in that office
-
-#TODO the current way this validates is not correct
-
-def validate_data(data, user):
-    #run once to set up test data
-    #TEST_setup_models(user)
-    
-    #loop through data records
-    for record in data:
-
-        #invalid if the number of metrics don't match
-        if len(list(user.office.metrics.all())) != len(list(record)):
-            print("INVALID DATA. invalid number of metrics")
-            return False
-
-        #invalid if a metric from office is not in the data
-        for metric in list(user.office.metrics.all()):
-            if metric.name not in list(record):
-                print("INVALID DATA. " + metric.name + " not in file.")
-                return False
-
-   
-    # if it made it through everything, the data is valid
-    return True
-
-def data_to_model(data, user):
-    #this function should only be called if data is already validated
-
-
-    new_file = CSVFile(filename="testname",office = user.office, user=user)
-    new_file.save()
-
-    office_metrics = list(user.office.metrics.all())
-
-    for record in data:
-        new_record = DataRecord(timeframe="1969-01-01",csv_file = new_file)
-        new_record.save()
-
-        for key in list(record):
-            
-            #TODO extremely inefficient, refactor later
-            for office_metric in office_metrics:
-                if key == office_metric.name:
-                    assign_metric = office_metric
-
-
-            new_value = MetricValue(value = record[key], data_record = new_record, metric = assign_metric)
-            new_value.save()
-
-    print(new_file.filename + " saved!")
