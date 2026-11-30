@@ -5,8 +5,38 @@
 {% block content %}
     <div class="container my-4">
 
+        <h1 class="mb-4">{{ office_name }} Dashboard</h1>
         <!-- Filter aligned right -->
-    <div class="d-flex justify-content-end mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <!-- Currently applied filters -->
+    <div class="d-flex align-items-center flex-wrap gap-2">
+
+        <strong>Active Filters:</strong>
+
+        {% if student_level %}
+            <span class="badge bg-secondary">
+                {{ student_level|title }}
+            </span>
+        {% endif %}
+
+        {% if start_date %}
+            <span class="badge bg-secondary">
+                From: {{ start_date }}
+            </span>
+        {% endif %}
+
+        {% if end_date %}
+            <span class="badge bg-secondary">
+                To: {{ end_date }}
+            </span>
+        {% endif %}
+
+        {% if not student_level and not start_date and not end_date %}
+            <span class="text-muted">None</span>
+        {% endif %}
+
+    </div>
     <div class="dropdown">
         <button class="btn btn-inverse dropdown-toggle"
                 data-bs-toggle="dropdown"
@@ -19,28 +49,46 @@
             <form method="get">
 
                 <!-- Student Level -->
-                <details>
+                <details {% if student_level %}open{% endif %}>
                     <summary>Student Level</summary>
+
                     <select name="student_level" class="form-select mt-2">
-                        <option value="">All Students</option>
-                        <option value="undergraduate">Undergraduate</option>
-                        <option value="graduate">Graduate</option>
+
+                        <option value=""
+                            {% if not student_level %}selected{% endif %}>
+                            All Students
+                        </option>
+
+                        <option value="undergraduate"
+                            {% if student_level == "undergraduate" %}selected{% endif %}>
+                            Undergraduate
+                        </option>
+
+                        <option value="graduate"
+                            {% if student_level == "graduate" %}selected{% endif %}>
+                            Graduate
+                        </option>
+
                     </select>
                 </details>
 
                 <hr>
 
                 <!-- Date -->
-                <details>
+                <details {% if start_date or end_date %}open{% endif %}>
                     <summary>Date</summary>
 
                     <label class="mt-2">Start Date</label>
-                    <input type="date" name="start_date"
-                           class="form-control">
+                    <input type="date"
+                        name="start_date"
+                        class="form-control"
+                        value="{{ start_date|default:'' }}">
 
                     <label class="mt-2">End Date</label>
-                    <input type="date" name="end_date"
-                           class="form-control">
+                    <input type="date"
+                        name="end_date"
+                        class="form-control"
+                        value="{{ end_date|default:'' }}">
                 </details>
 
                 <hr>
@@ -87,40 +135,53 @@
 
             </div>
 
-            <!-- Row 2: Bar and line chart -->
-            <div class="row g-3 mb-3">
+            <!-- Row 2: Donut/Bar and primary line chart -->
+<div class="row g-3 mb-3">
 
-                <div class="col-md-4">
-                    <div class="dashboard-card chart-card">
-                        Bar Chart
-                    </div>
-                </div>
-
-                <div class="col-md-8">
-                    <div class="dashboard-card chart-card">
-                        Line Chart (Data Over Time)
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Row 3: Two charts -->
-            <div class="row g-3">
-
-                <div class="col-md-6">
-                    <div class="dashboard-card chart-card">
-                        Line Chart
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="dashboard-card chart-card">
-                        Horizontal Bar Chart
-                    </div>
-                </div>
-
-            </div>
-
+    <div class="col-md-4">
+        <div class="dashboard-card chart-card">
+            {% if first_chart %}
+                {{ first_chart|safe }}
+            {% else %}
+                <p>No data available.</p>
+            {% endif %}
         </div>
     </div>
+
+    <div class="col-md-8">
+        <div class="dashboard-card chart-card">
+            {% if line_chart %}
+                {{ line_chart|safe }}
+            {% else %}
+                <p>No data available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<!-- Row 3: Secondary line and horizontal bar chart -->
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="dashboard-card chart-card">
+            {% if secondary_line_chart %}
+                {{ secondary_line_chart|safe }}
+            {% else %}
+                <p>No data available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="dashboard-card chart-card">
+            {% if horizontal_bar_chart %}
+                {{ horizontal_bar_chart|safe }}
+            {% else %}
+                <p>No data available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
 {% endblock %}

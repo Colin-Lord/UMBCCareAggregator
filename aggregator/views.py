@@ -1,17 +1,14 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
-from csv import DictReader, DictWriter
+from csv import DictReader
 from json import loads
 from aggregator.models import CSVFile, DataRecord, MetricValue, User, Office, Metric
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from datetime import datetime
+from .visuals import *
 
 # Create your views here.
-def index(request):
-    return HttpResponse("Hello, world. You're at the aggregator index.")
-
 def home(request):
     return render(request, "aggregator/home.html")
 
@@ -28,25 +25,164 @@ def contact(request):
 def contact_success(request):
     return render(request, "aggregator/contact_success.html")
 
+@login_required
 def dashboard(request):
-    return render(request, "aggregator/dashboard.html")
+
+    # Get all metric values belonging to the user's office
+    records = MetricValue.objects.none()
+    office_name = ""
+
+    if request.user.office:
+        office_name = request.user.office.name
+
+        records = MetricValue.objects.filter(
+            data_record__csv_file__office=request.user.office
+        )
+
+    # Get selected filters from dashboard.html
+    student_level = request.GET.get("student_level")
+    start_date = request.GET.get("start_date")
+    end_date = request.GET.get("end_date")
+
+    # Apply student level filter
+    if student_level:
+        records = records.filter(
+            data_record__student_level=student_level
+        )
+
+    # Apply date filters
+    if start_date and parse_date(start_date):
+        records = records.filter(
+            data_record__period_start__gte=parse_date(start_date)
+        )
+
+    if end_date and parse_date(end_date):
+        records = records.filter(
+            data_record__period_end__lte=parse_date(end_date)
+        )
+
+    # Get the dashboard configuration for the user's office
+    dashboard_config = OFFICE_DASHBOARDS.get(office_name, {})
+    metrics = OFFICE_METRICS.get(office_name, {})
+
+    # Get the metrics for each chart
+    donut_metric = dashboard_config.get("donut")
+    bar_metric = dashboard_config.get("bar")
+    line_metric = dashboard_config.get("line")
+    secondary_line_metric = dashboard_config.get("secondary_line")
+    horizontal_bar_metric = dashboard_config.get("horizontal_bar")
+
+    # Initialize visualizations
+    first_chart = None
+    line_chart = None
+    secondary_line_chart = None
+    horizontal_bar_chart = None
+
+    # Generate donut or vertical bar chart
+    if donut_metric:
+        first_chart = generate_donut_chart(
+            records,
+            donut_metric,
+            metrics.get(donut_metric, donut_metric)
+        )
+
+    elif bar_metric:
+        first_chart = generate_bar_chart(
+            records,
+            bar_metric,
+            metrics.get(bar_metric, bar_metric),
+            group_by="data_record__period_start"
+        )
+
+    # Generate primary line chart
+    if line_metric:
+        line_chart = generate_line_chart(
+            records,
+            line_metric,
+            metrics.get(line_metric, line_metric),
+            aggregation="average" if line_metric == "student_satisfaction" else "sum"
+        )
+
+    # Generate secondary line chart
+    if secondary_line_metric:
+        secondary_line_chart = generate_line_chart(
+            records,
+            secondary_line_metric,
+            metrics.get(secondary_line_metric, secondary_line_metric),
+            aggregation="average" if secondary_line_metric == "student_satisfaction" else "sum"
+        )
+
+    # Determine grouping for horizontal bar chart
+    group_by = "data_record__student_level"
+
+
+    # Generate horizontal bar chart
+    if horizontal_bar_metric:
+        horizontal_bar_chart = generate_horizontal_bar_chart(
+            records,
+            horizontal_bar_metric,
+            metrics.get(horizontal_bar_metric, horizontal_bar_metric),
+            group_by=group_by
+        )
+
+    # Pass visualizations and filters to dashboard.html
+    context = {
+        "office_name": office_name,
+        "first_chart": first_chart,
+        "line_chart": line_chart,
+        "secondary_line_chart": secondary_line_chart,
+        "horizontal_bar_chart": horizontal_bar_chart,
+        "student_level": student_level,
+        "start_date": start_date,
+        "end_date": end_date,
+    }
+
+    return render(
+        request,
+        "aggregator/dashboard.html",
+        context
+    )
 
 @login_required
 def data(request):
     if request.method == "POST":
+
+        # Clear all data belonging to the user's office
+        if request.POST.get("clear_data") == "true":
+
+            if request.user.office:
+                DataRecord.objects.filter(
+                    csv_file__office=request.user.office
+                ).delete()
+
+                messages.success(
+                    request,
+                    "All office data has been cleared successfully."
+                )
+            else:
+                messages.error(
+                    request,
+                    "You do not belong to an office."
+                )
+
+            return redirect("data")
+
+        # Handle CSV file upload
         uploaded = request.FILES.get("csv_file")
 
         if uploaded:
             try:
                 records = process_upload(uploaded)
-                if validate_data(records, request.user): #validate data
+
+                if validate_data(records, request.user):
                     print("Data is valid!")
 
-                    #TODO Convert data into models on the database if valid
-                    data_to_model(records, request.user, uploaded.name)
-                    
+                    data_to_model(
+                        records,
+                        request.user,
+                        uploaded.name
+                    )
 
-            # TODO: make this code display an error message on the Data page
             except (ValueError, UnicodeDecodeError) as e:
                 print(f"Upload error: {e}")
 
@@ -394,4 +530,72 @@ METRIC_UNITS = {
     "graduate_student_participation": "students",
     "professional_development_workshops": "workshops",
     "graduate_student_events_hosted": "events",
+}
+
+# used to determine which KPIs and visuals are shown
+OFFICE_DASHBOARDS = {
+    "Retriever Essentials": {
+        "kpis": [
+            "service_interactions",
+            "referrals_made",
+            "food_distributed_lb",
+        ],
+        "donut": "service_interactions",
+        "bar": None,
+        "line": "unique_students",
+        "secondary_line": "food_distributed_lb",
+        "horizontal_bar": "referrals_made",
+    },
+
+    "Retriever CARE": {
+        "kpis": [
+            "students_assisted",
+            "care_referrals_received",
+            "cases_resolved",
+        ],
+        "donut": "students_assisted",
+        "bar": None,
+        "line": "care_referrals_received",
+        "secondary_line": "cases_resolved",
+        "horizontal_bar": "case_management_meetings",
+    },
+
+    "Pride Center": {
+        "kpis": [
+            "center_visits",
+            "event_attendance",
+            "student_satisfaction",
+        ],
+        "donut": "center_visits",
+        "bar": None,
+        "line": "event_attendance",
+        "secondary_line": "student_satisfaction",
+        "horizontal_bar": "lgbtq_programs_hosted",
+    },
+
+    "Mosaic Center": {
+        "kpis": [
+            "center_visits",
+            "event_attendance",
+            "cultural_programs_hosted",
+        ],
+        "donut": "center_visits",
+        "bar": None,
+        "line": "event_attendance",
+        "secondary_line": "cultural_programs_hosted",
+        "horizontal_bar": "diversity_and_inclusion_workshops",
+    },
+
+    "Graduate Student Life": {
+        "kpis": [
+            "graduate_student_participation",
+            "graduate_student_events_hosted",
+            "student_satisfaction",
+        ],
+        "donut": None,
+        "bar": "graduate_student_events_hosted",
+        "line": "graduate_student_participation",
+        "secondary_line": "student_satisfaction",
+        "horizontal_bar": "professional_development_workshops",
+    },
 }
