@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from datetime import date
 
 class Office(models.Model):
     name = models.CharField(max_length=255, unique=True)
@@ -44,7 +45,15 @@ class CSVFile(models.Model):
         return self.filename
 
 class DataRecord(models.Model):
-    timeframe = models.CharField(max_length=255) #should be formatted like YYYY-MM-DD (we may change later)
+    period_start = models.DateField(default=date.today)
+    period_end = models.DateField(default=date.today)
+    student_level = models.CharField(
+        max_length=20,
+        choices=[
+            ("undergraduate", "Undergraduate"),
+            ("graduate", "Graduate"),
+        ], default ="undergraduate"
+    )
 
     #foreign keys
     csv_file = models.ForeignKey(
@@ -70,7 +79,8 @@ class Metric(models.Model):
         return self.name
 
 class MetricValue(models.Model): # i changed the name from what was on our ER diagram to be clearer
-    value = models.CharField(max_length=255, unique=True)
+    value = models.FloatField()
+    unit = models.CharField(max_length=255, default="unknown")
 
     data_record = models.ForeignKey(
         DataRecord,
