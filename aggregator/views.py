@@ -53,12 +53,12 @@ def dashboard(request):
     # Apply date filters
     if start_date and parse_date(start_date):
         records = records.filter(
-            data_record__period_start__gte=parse_date(start_date)
+            data_record__period_end__gte=parse_date(start_date)
         )
 
     if end_date and parse_date(end_date):
         records = records.filter(
-            data_record__period_end__lte=parse_date(end_date)
+            data_record__period_start__lte=parse_date(end_date)
         )
 
     # Get the dashboard configuration for the user's office
@@ -416,6 +416,7 @@ def validate_data(data, user):
     office_metrics = list(
         user.office.metrics.values_list("name", flat=True)
     )
+    print("OFFICE METRICS: ", office_metrics)
 
     for record in data:
 
@@ -431,6 +432,7 @@ def validate_data(data, user):
             return False
 
         # Validate metric
+        print(record["metric"])
         if record["metric"] not in office_metrics:
             print("INVALID DATA. Incorrect metric")
             return False
