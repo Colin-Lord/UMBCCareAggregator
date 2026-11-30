@@ -6,8 +6,51 @@
     {% if user.is_authenticated %}
         <div class="container mt-4">
 
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
             <h3>Your Office: {{ user.office }}</h3>
             
+            {% if user.is_superuser %}
+                <div class="border rounded p-4 mb-5">
+                    <h4>Assign User to an Office</h4>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <label for="user_id" class="form-label">User</label>
+                                <select id="user_id" name="user_id" class="form-select" required>
+                                    <option value="" selected disabled>Select a user</option>
+                                    {% for account in assignable_users %}
+                                        <option value="{{ account.pk }}">
+                                            {{ account.username }} ({{ account.email }})
+                                            {% if account.office %}- {{ account.office.name }}{% else %}- Unassigned{% endif %}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="office_id" class="form-label">Office</label>
+                                <select id="office_id" name="office_id" class="form-select" required>
+                                    <option value="" selected disabled>Select an office</option>
+                                    {% for office_option in offices %}
+                                        <option value="{{ office_option.pk }}">{{ office_option.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-submit">Assign</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            {% endif %}
+
             <!-- Office Metrics-->
             <div class="border rounded p-4 mb-5">
                 <h4>Office Metrics</h4>
