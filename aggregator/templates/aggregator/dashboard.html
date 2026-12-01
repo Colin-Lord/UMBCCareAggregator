@@ -115,23 +115,33 @@
             <!-- Row 1: KPIs -->
             <div class="row g-3 mb-3">
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 1
-                    </div>
-                </div>
+                {% for kpi in kpis %}
+                    <div class="col-md-4">
+                        <div class="dashboard-card kpi-card">
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 2
-                    </div>
-                </div>
+                            <div class="kpi-title">
+                                {{ kpi.title }}
+                            </div>
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 3
+                            <div class="kpi-value">
+                                {% if kpi.value is None %}
+                                    N/A
+                                {% elif kpi.unit == "percentage" %}
+                                    {{ kpi.value|floatformat:1 }}%
+                                {% else %}
+                                    {{ kpi.value|floatformat:"-1g" }}
+                                {% endif %}
+                            </div>
+
+                            {% if kpi.unit != "percentage" %}
+                                <div class="kpi-unit">
+                                    {{ kpi.unit }}
+                                </div>
+                            {% endif %}
+
+                        </div>
                     </div>
-                </div>
+                {% endfor %}
 
             </div>
 

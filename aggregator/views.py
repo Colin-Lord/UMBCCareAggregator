@@ -64,6 +64,13 @@ def dashboard(request):
     # Get the dashboard configuration for the user's office
     dashboard_config = OFFICE_DASHBOARDS.get(office_name, {})
     metrics = OFFICE_METRICS.get(office_name, {})
+    
+    # Generate KPI cards
+    kpis = generate_kpis(
+        records,
+        dashboard_config.get("kpis", []),
+        metrics
+    )
 
     # Get the metrics for each chart
     donut_metric = dashboard_config.get("donut")
@@ -132,6 +139,7 @@ def dashboard(request):
         "line_chart": line_chart,
         "secondary_line_chart": secondary_line_chart,
         "horizontal_bar_chart": horizontal_bar_chart,
+        "kpis": kpis,
         "student_level": student_level,
         "start_date": start_date,
         "end_date": end_date,
@@ -172,8 +180,23 @@ def data(request):
         comment = request.POST.get("comment", "").strip()
 
         if uploaded:
+            if not request.user.office:
+                messages.error(
+                    request,
+                    "You do not belong to an office."
+                )
+                return redirect("data")
+
             try:
                 records = process_upload(uploaded)
+                # Check if all records belong to the user's office
+                for record in records:
+                    if record["office_name"] != request.user.office.name:
+                        raise ValueError(
+                            f"Invalid office: {record['office_name']}. "
+                            f"You can only upload data for "
+                            f"{request.user.office.name}."
+        )
 
                 if validate_data(records, request.user):
                     print("Data is valid!")
@@ -186,9 +209,16 @@ def data(request):
                     )
                     messages.success(
                         request, "Successfully uploaded data")
+                else:
+                    messages.error(
+                        request,
+                        "Upload failed. The file contains invalid data."
+                    )
 
-            except (ValueError, UnicodeDecodeError) as e:
-                print(f"Upload error: {e}")
+            except (ValueError, UnicodeDecodeError, KeyError) as e:
+                messages.error(request, f"Upload error: {e}")
+
+            return redirect("data")
 
     return render(request, "aggregator/data.html")
 

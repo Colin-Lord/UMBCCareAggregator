@@ -1,6 +1,8 @@
 # This file contains the functions for all the visuals/KPIs for the dashboard
 import pandas as pd
 import plotly.express as px
+from django.db.models import Sum, Avg
+
 
 # this is the horizontal bar chart
 def generate_bar_chart(records, metric, title,
@@ -232,3 +234,60 @@ def generate_line_chart(
         full_html=False,
         include_plotlyjs="cdn"
     )
+
+def generate_kpis(records, kpi_metrics, metrics):
+    kpis = []
+
+    for metric in kpi_metrics:
+
+        # Retrieve records for the current metric
+        metric_records = records.filter(metric__name=metric)
+
+        # Calculate average for satisfaction, total for other metrics
+        if metric == "student_satisfaction":
+            value = metric_records.aggregate(
+                result=Avg("value")
+            )["result"]
+        else:
+            value = metric_records.aggregate(
+                result=Sum("value")
+            )["result"]
+
+        # Create KPI dictionary
+        kpis.append({
+            "title": metrics.get(metric, metric),
+            "value": value,
+            "unit": METRIC_UNITS.get(metric, ""),
+        })
+
+    return kpis
+
+
+METRIC_UNITS = {
+    # Retriever Essentials
+    "service_interactions": "interactions",
+    "unique_students": "students",
+    "referrals_made": "referrals",
+    "food_distributed_lb": "lb",
+
+    # Retriever CARE
+    "students_assisted": "students",
+    "care_referrals_received": "referrals",
+    "case_management_meetings": "meetings",
+    "cases_resolved": "cases",
+
+    # Pride Center
+    "center_visits": "visits",
+    "event_attendance": "attendees",
+    "lgbtq_programs_hosted": "programs",
+    "student_satisfaction": "percentage",
+
+    # Mosaic Center
+    "cultural_programs_hosted": "programs",
+    "diversity_and_inclusion_workshops": "workshops",
+
+    # Graduate Student Life
+    "graduate_student_participation": "students",
+    "professional_development_workshops": "workshops",
+    "graduate_student_events_hosted": "events",
+}

@@ -4,8 +4,7 @@
 
 {% block content %}
     <section class="data-page">
-        <div class="data-panel">
-            {% if messages %}
+        {% if messages %}
                 {% for message in messages %}
                     <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
                         role="alert">
@@ -20,6 +19,7 @@
                     </div>
                 {% endfor %}
             {% endif %}
+        <div class="data-panel">
             <a href="{% url 'upload_record' %}" class="btn btn-submit">
                 Upload single record
             </a>
