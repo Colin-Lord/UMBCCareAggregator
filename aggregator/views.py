@@ -367,6 +367,10 @@ def data_to_model(data, user, filename):
 
     for record in data:
 
+        # skip records with empty metric values
+        if not record["value"].strip():
+            continue
+
         # Create data record
         new_record = DataRecord(
             period_start = parse_date(record["period_start"]),
@@ -417,7 +421,6 @@ def validate_data(data, user):
     office_metrics = list(
         user.office.metrics.values_list("name", flat=True)
     )
-    print("OFFICE METRICS: ", office_metrics)
 
     for record in data:
 
