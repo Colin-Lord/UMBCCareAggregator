@@ -182,6 +182,8 @@ def data(request):
                         request.user,
                         uploaded.name
                     )
+                    messages.success(
+                        request, "Successfully uploaded data")
 
             except (ValueError, UnicodeDecodeError) as e:
                 print(f"Upload error: {e}")
@@ -210,6 +212,49 @@ def upload_record(request):
 
         # Automatically retrieve the corresponding unit
         unit = METRIC_UNITS[metric]
+
+        records = [
+            {
+                "office_name": office_name,
+                "period_start": period_start,
+                "period_end": period_end,
+                "student_level": student_level,
+                "metric": metric,
+                "value": value,
+                "unit": unit,
+            }
+        ]
+
+        try:
+            # Validate the submitted data
+            if not period_start or not period_end:
+                raise ValueError("Both dates are required.")
+
+            if parse_date(period_start) > parse_date(period_end):
+                raise ValueError("Start date cannot be after end date.")
+
+            if student_level not in ["graduate", "undergraduate"]:
+                raise ValueError("Invalid student level.")
+
+            if value is None or not value.strip():
+                raise ValueError("A metric value is required.")
+
+            if float(value) < 0:
+                raise ValueError("Metric value cannot be negative.")
+
+            # Save the record to the database
+            data_to_model(
+                records,
+                request.user,
+                "Manual Record"
+            )
+
+            messages.success(request, "Record uploaded successfully.")
+            return redirect("upload_record")
+
+        except (ValueError, TypeError, KeyError) as e:
+            messages.error(request, f"Upload error: {e}")
+
 
     context = {
         "metrics": metrics,
