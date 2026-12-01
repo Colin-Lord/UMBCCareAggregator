@@ -169,6 +169,7 @@ def data(request):
 
         # Handle CSV file upload
         uploaded = request.FILES.get("csv_file")
+        comment = request.POST.get("comment", "").strip()
 
         if uploaded:
             try:
@@ -180,7 +181,8 @@ def data(request):
                     data_to_model(
                         records,
                         request.user,
-                        uploaded.name
+                        uploaded.name,
+                        comment
                     )
                     messages.success(
                         request, "Successfully uploaded data")
@@ -204,6 +206,7 @@ def upload_record(request):
         student_level = request.POST.get("student_level")
         metric = request.POST.get("metric")
         value = request.POST.get("value")
+        comment = request.POST.get("comment", "").strip()
 
         # Check if metric belongs to the user's office
         if metric not in metrics:
@@ -246,7 +249,8 @@ def upload_record(request):
             data_to_model(
                 records,
                 request.user,
-                "Manual Record"
+                "Manual Record",
+                comment
             )
 
             messages.success(request, "Record uploaded successfully.")
@@ -264,6 +268,27 @@ def upload_record(request):
 @login_required
 def office(request):
     if request.method == "POST":
+
+         # Clear upload logs belonging to the user's office
+        if request.POST.get("clear_logs") == "true":
+
+            if request.user.office:
+                CSVFile.objects.filter(
+                    office=request.user.office
+                ).update(is_hidden=True)
+
+                messages.success(
+                    request,
+                    "All upload logs have been cleared successfully."
+                )
+            else:
+                messages.error(
+                    request,
+                    "You do not belong to an office."
+                )
+
+            return redirect("office")
+
         if not request.user.is_superuser:
             messages.error(request, "Only administrators can assign users to an office.")
             return redirect("office")
@@ -287,8 +312,24 @@ def office(request):
                 )
                 return redirect("office")
 
-    members = User.objects.filter(office=request.user.office)
-    context = {"members": members}
+    # Retrieve office members and upload logs
+    members = User.objects.none()
+    logs = CSVFile.objects.none()
+
+    if request.user.office:
+        members = User.objects.filter(
+            office=request.user.office
+        )
+
+        logs = CSVFile.objects.filter(
+            office=request.user.office, is_hidden=False
+        ).select_related("user").order_by("-uploaded_at")
+
+    context = {
+        "members": members,
+        "logs": logs,
+    }
+
     if request.user.is_superuser:
         context.update({
             "assignable_users": User.objects.all().order_by("username"),
@@ -393,14 +434,15 @@ def TEST_setup_models(user):
 """
 
 @transaction.atomic
-def data_to_model(data, user, filename):
+def data_to_model(data, user, filename, comment=""):
     #this function should only be called if data is already validated
 
     # Create CSV file object
     new_file = CSVFile(
         filename=filename,
         office=user.office,
-        user=user
+        user=user,
+        comment=comment
     )
     new_file.save()
 

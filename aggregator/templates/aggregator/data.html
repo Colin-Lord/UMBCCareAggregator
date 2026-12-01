@@ -28,6 +28,16 @@
                 <label for="csv_file" class="form-label">Choose a CSV file to upload</label>
                 <input type="file" id="csv_file" name="csv_file" class="form-control"
                        accept=".csv,.json" required>
+
+                <label for="comment" class="form-label mt-3">
+                    Comment (Optional)
+                </label>
+
+                <textarea id="comment" name="comment"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Enter a comment about this upload">
+                </textarea>
                 <button type="submit" class="btn btn-submit">Upload file</button>
             </form>
         </div>
