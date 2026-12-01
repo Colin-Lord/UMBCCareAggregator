@@ -6,7 +6,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from datetime import datetime
+from django.core.exceptions import PermissionDenied
 from .visuals import *
+from django.shortcuts import get_object_or_404
 
 # Create your views here.
 def home(request):
@@ -28,17 +30,40 @@ def contact_success(request):
 @login_required
 def dashboard(request):
 
-    # Get all metric values belonging to the user's office
+    # Determine whether the user can view other offices
+    can_select_office = (
+        request.user.level == "executive"
+        or request.user.is_superuser
+    )
+
+    # Default to the user's own office
+    selected_office = request.user.office
+    offices = Office.objects.none()
+
+    # Allow executives and superusers to select an office
+    if can_select_office:
+        offices = Office.objects.all().order_by("name")
+        office_id = request.GET.get("office_id")
+
+        if office_id:
+            selected_office = get_object_or_404(
+                Office,
+                pk=office_id
+            )
+
+        elif not selected_office:
+            selected_office = offices.first()
+
+    # Get all metric values belonging to the selected office
     records = MetricValue.objects.none()
     office_name = ""
 
-    if request.user.office:
-        office_name = request.user.office.name
+    if selected_office:
+        office_name = selected_office.name
 
         records = MetricValue.objects.filter(
-            data_record__csv_file__office=request.user.office
+            data_record__csv_file__office=selected_office
         )
-
     # Get selected filters from dashboard.html
     student_level = request.GET.get("student_level")
     start_date = request.GET.get("start_date")
@@ -135,6 +160,9 @@ def dashboard(request):
     # Pass visualizations and filters to dashboard.html
     context = {
         "office_name": office_name,
+        "can_select_office": can_select_office,
+        "offices": offices,
+        "selected_office": selected_office,
         "first_chart": first_chart,
         "line_chart": line_chart,
         "secondary_line_chart": secondary_line_chart,
@@ -153,6 +181,10 @@ def dashboard(request):
 
 @login_required
 def data(request):
+
+    if not request.user.is_superuser and request.user.level not in ["director", "executive"]:
+        raise PermissionDenied
+
     if request.method == "POST":
 
         # Clear all data belonging to the user's office
@@ -373,6 +405,8 @@ def login(request):
 
 @login_required
 def users(request):
+    if not request.user.is_superuser and request.user.level != "executive":
+        raise PermissionDenied
 
     # deal with user deletion or level editing if submit was pressed
     if request.method == "POST":

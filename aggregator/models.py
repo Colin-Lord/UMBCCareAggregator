@@ -17,6 +17,18 @@ class User(AbstractUser): #custom user model setup to sign in with email
         blank=True,
     )
 
+    LEVEL_CHOICES = [
+        ("staff", "Staff"),
+        ("director", "Director"),
+        ("executive", "Executive"),
+    ]
+
+    level = models.CharField(
+        max_length=20,
+        choices=LEVEL_CHOICES,
+        default="staff",
+    )
+    
     USERNAME_FIELD = 'email'
 
     REQUIRED_FIELDS = ['username']
