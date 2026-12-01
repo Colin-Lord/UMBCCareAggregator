@@ -368,7 +368,7 @@ def data_to_model(data, user, filename):
     for record in data:
 
         # skip records with empty metric values
-        if not record["value"].strip():
+        if record["value"] is None or str(record["value"]).strip() == "":
             continue
 
         # Create data record
