@@ -147,7 +147,6 @@ def dashboard(request):
     # Determine grouping for horizontal bar chart
     group_by = "data_record__student_level"
 
-
     # Generate horizontal bar chart
     if horizontal_bar_metric:
         horizontal_bar_chart = generate_horizontal_bar_chart(
@@ -422,7 +421,7 @@ def users(request):
                 messages.success(request, "User deleted successfully.")
 
             elif action == "edit":
-                if level in ["staff", "director", "admin"]:
+                if level in ["staff", "director", "executive"]:
                     account.level = level
                     account.save()
                     messages.success(request, "User level updated successfully.")
