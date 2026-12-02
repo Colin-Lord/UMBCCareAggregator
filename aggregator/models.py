@@ -109,3 +109,19 @@ class MetricValue(models.Model): # i changed the name from what was on our ER di
 
     def __str__(self):
         return f"{self.metric.name}: {self.value}"
+
+
+class Feedback(models.Model):
+    feedback = models.TextField()
+
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        return self.feedback[:50]

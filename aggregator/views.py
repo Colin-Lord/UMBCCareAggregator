@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from csv import DictReader
 from json import loads
-from aggregator.models import CSVFile, DataRecord, MetricValue, User, Office, Metric
+from aggregator.models import CSVFile, DataRecord, MetricValue, User, Office, Metric, Feedback
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
@@ -16,13 +16,22 @@ def home(request):
 
 def contact(request):
     if request.method == "POST":
-        feedback = request.POST.get("feedback")
+        feedback = request.POST.get("feedback", "").strip()
 
-        # TODO: Save feedback to database or send email
+        if not feedback:
+            messages.error(request, "Please enter feedback.")
+            return redirect("contact")
+
+        # Save feedback to the database
+        Feedback.objects.create(
+            feedback=feedback,
+            user=request.user if request.user.is_authenticated else None
+        )
 
         return redirect("contact_success")
 
     return render(request, "aggregator/contact.html")
+
 
 def contact_success(request):
     return render(request, "aggregator/contact_success.html")
@@ -468,33 +477,6 @@ def process_upload(uploaded):
     else:
         raise ValueError("Unsupported file type")
     
-
-"""
-def TEST_setup_models(user):
-    #this function is only used to setup tables in order to test data validation
-    #use `python manage.py flush` before this to clear all data
-
-    #create office and assign to logged in user
-    new_office = Office(name = "Retriever Essentials")
-    new_office.save()
-    user.office = new_office
-    user.save()
-
-    users_office = user.office
-
-    #create metrics and assign to user's  office
-    metrics_to_add = ["record_id","office_id","office_name","period_start","period_end","student_level","metric","value","unit"]
-    for metric_o_o in metrics_to_add:
-        new_metric = Metric(name=metric_o_o)
-        new_metric.save()
-        new_metric.offices.set([users_office])
-
-
-#TODO make it so the standard columns (record_id, office_id, etc) aren't treated as office specific metrics.
-#TODO essentially only check if the value in the metric column matches a metric in that office
-
-#TODO the current way this validates is not correct
-"""
 
 @transaction.atomic
 def data_to_model(data, user, filename, comment=""):
