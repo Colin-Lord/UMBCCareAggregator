@@ -45,24 +45,45 @@
             </button>
 
             <!-- Navigation Links (Right) -->
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="navbar-nav ms-auto">
-                    <a class="nav-link" href="{% url 'home' %}">Home</a>
-                    <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav ms-auto">
+
+                <!-- Available to everyone -->
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+                <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+
+                {% if user.is_authenticated %}
+
+                    <!-- Available to all logged-in users -->
                     <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
-                    <a class="nav-link" href="{% url 'data' %}">Data</a>
-                    <a class="nav-link" href="{% url 'office' %}">Office</a>
-                    <a class="nav-link" href="{% url 'users' %}">Users</a>
-                    {% if user.is_authenticated %}
+
+                    <!-- Available to directors, executives, and superusers -->
+                    {% if user.level == "director" or user.level == "executive" or user.is_superuser %}
+                        <a class="nav-link" href="{% url 'data' %}">Data</a>
+                        <a class="nav-link" href="{% url 'office' %}">Office</a>
+                    {% endif %}
+
+                    <!-- Available to executives and superusers -->
+                    {% if user.level == "executive" or user.is_superuser %}
+                        <a class="nav-link" href="{% url 'users' %}">Users</a>
+                    {% endif %}
+
+                    <!-- Logout for all logged-in users -->
                     <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
-                        <button class="nav-link" type="submit" class="btn btn-link nav-link">Log Out</button>
+                        <button type="submit" class="btn btn-link nav-link">
+                            Log Out
+                        </button>
                     </form>
-                    {% else %}
+
+                {% else %}
+
+                    <!-- Available to non-logged-in users -->
                     <a class="nav-link" href="{% url 'login' %}">Login</a>
-                    {% endif %}
-                </div>
+
+                {% endif %}
             </div>
+        </div>
 
         </div>
     </nav>

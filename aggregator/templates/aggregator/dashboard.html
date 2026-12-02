@@ -5,7 +5,45 @@
 {% block content %}
     <div class="container my-4">
 
-        <h1 class="mb-4">{{ office_name }} Dashboard</h1>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1 class="mb-0">{{ office_name }} Dashboard</h1>
+
+            {% if can_select_office %}
+                <form method="get" class="d-flex align-items-center gap-2">
+
+                    <label for="office_id" class="fw-bold">
+                        Select Office:
+                    </label>
+
+                    <select name="office_id"
+                            id="office_id"
+                            class="form-select"
+                            onchange="this.form.submit()">
+
+                        {% for office in offices %}
+                            <option value="{{ office.id }}"
+                                {% if office.id == selected_office.id %}selected{% endif %}>
+                                {{ office.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <!-- Preserve existing filters -->
+                    <input type="hidden" name="student_level"
+                        value="{{ student_level|default:'' }}">
+
+                    <input type="hidden" name="start_date"
+                        value="{{ start_date|default:'' }}">
+
+                    <input type="hidden" name="end_date"
+                        value="{{ end_date|default:'' }}">
+
+                </form>
+            {% endif %}
+
+        </div>
         <!-- Filter aligned right -->
     <div class="d-flex justify-content-between align-items-center mb-3">
 
@@ -47,6 +85,12 @@
         <div class="dropdown-menu dropdown-menu-end p-3">
 
             <form method="get">
+
+                {% if can_select_office and selected_office %}
+                    <input type="hidden"
+                        name="office_id"
+                        value="{{ selected_office.id }}">
+                {% endif %}
 
                 <!-- Student Level -->
                 <details {% if student_level %}open{% endif %}>
@@ -98,8 +142,8 @@
                     Apply Filters
                 </button>
 
-                <a href="{% url 'dashboard' %}"
-                   class="btn btn-outline-secondary w-100">
+                <a href="{% url 'dashboard' %}{% if can_select_office and selected_office %}?office_id={{ selected_office.id }}{% endif %}"
+                class="btn btn-outline-secondary w-100">
                     Clear Filters
                 </a>
 
@@ -115,23 +159,33 @@
             <!-- Row 1: KPIs -->
             <div class="row g-3 mb-3">
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 1
-                    </div>
-                </div>
+                {% for kpi in kpis %}
+                    <div class="col-md-4">
+                        <div class="dashboard-card kpi-card">
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 2
-                    </div>
-                </div>
+                            <div class="kpi-title">
+                                {{ kpi.title }}
+                            </div>
 
-                <div class="col-md-4">
-                    <div class="dashboard-card kpi-card">
-                        KPI 3
+                            <div class="kpi-value">
+                                {% if kpi.value is None %}
+                                    N/A
+                                {% elif kpi.unit == "percentage" %}
+                                    {{ kpi.value|floatformat:1 }}%
+                                {% else %}
+                                    {{ kpi.value|floatformat:"-1g" }}
+                                {% endif %}
+                            </div>
+
+                            {% if kpi.unit != "percentage" %}
+                                <div class="kpi-unit">
+                                    {{ kpi.unit }}
+                                </div>
+                            {% endif %}
+
+                        </div>
                     </div>
-                </div>
+                {% endfor %}
 
             </div>
 

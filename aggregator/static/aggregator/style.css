@@ -333,3 +333,32 @@
 .chart-card {
     min-height: 180px;
 }
+
+.kpi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 150px;
+    padding: 20px;
+}
+
+.kpi-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.kpi-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kpi-unit {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+}

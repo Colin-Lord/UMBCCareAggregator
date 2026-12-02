@@ -57,3 +57,445 @@ record_id,office_id,office_name,period_start,period_end,student_level,metric,val
 56,retriever_essentials,Retriever Essentials,9/6/2026,10/11/2026,graduate,food_distributed_lb,906.5,lb
 57,retriever_essentials,Retriever Essentials,10/17/2026,12/19/2026,undergraduate,service_interactions,912,interactions
 58,retriever_essentials,Retriever Essentials,10/23/2026,12/27/2026,graduate,service_interactions,238,interactions
+59,retriever_essentials,Retriever Essentials,1/3/2026,1/19/2026,undergraduate,service_interactions,148,interactions
+60,retriever_essentials,Retriever Essentials,1/15/2026,2/12/2026,undergraduate,unique_students,196,students
+61,retriever_essentials,Retriever Essentials,1/9/2026,2/21/2026,undergraduate,referrals_made,68,referrals
+62,retriever_essentials,Retriever Essentials,1/24/2026,2/15/2026,undergraduate,food_distributed_lb,1642.5,lb
+63,retriever_essentials,Retriever Essentials,1/12/2026,1/23/2026,graduate,service_interactions,34,interactions
+64,retriever_essentials,Retriever Essentials,1/28/2026,2/18/2026,graduate,unique_students,52,students
+65,retriever_essentials,Retriever Essentials,2/4/2026,2/26/2026,graduate,referrals_made,14,referrals
+66,retriever_essentials,Retriever Essentials,1/19/2026,3/3/2026,graduate,food_distributed_lb,842.5,lb
+67,retriever_essentials,Retriever Essentials,2/16/2026,3/27/2026,undergraduate,service_interactions,526,interactions
+68,retriever_essentials,Retriever Essentials,2/25/2026,3/14/2026,undergraduate,unique_students,172,students
+69,retriever_essentials,Retriever Essentials,3/6/2026,4/19/2026,undergraduate,referrals_made,91,referrals
+70,retriever_essentials,Retriever Essentials,3/12/2026,3/24/2026,undergraduate,food_distributed_lb,985.5,lb
+71,retriever_essentials,Retriever Essentials,2/27/2026,4/8/2026,graduate,service_interactions,153,interactions
+72,retriever_essentials,Retriever Essentials,3/8/2026,3/25/2026,graduate,unique_students,43,students
+73,retriever_essentials,Retriever Essentials,3/19/2026,4/3/2026,graduate,referrals_made,9,referrals
+74,retriever_essentials,Retriever Essentials,3/26/2026,5/7/2026,graduate,food_distributed_lb,918,lb
+75,retriever_essentials,Retriever Essentials,4/5/2026,4/22/2026,undergraduate,service_interactions,247,interactions
+76,retriever_essentials,Retriever Essentials,4/14/2026,6/9/2026,undergraduate,unique_students,518,students
+77,retriever_essentials,Retriever Essentials,4/28/2026,5/13/2026,undergraduate,referrals_made,36,referrals
+78,retriever_essentials,Retriever Essentials,5/6/2026,6/24/2026,undergraduate,food_distributed_lb,4386.5,lb
+79,retriever_essentials,Retriever Essentials,4/11/2026,5/19/2026,graduate,service_interactions,137,interactions
+80,retriever_essentials,Retriever Essentials,5/3/2026,5/16/2026,graduate,unique_students,31,students
+81,retriever_essentials,Retriever Essentials,5/17/2026,6/29/2026,graduate,referrals_made,24,referrals
+82,retriever_essentials,Retriever Essentials,4/24/2026,5/28/2026,graduate,food_distributed_lb,784.5,lb
+83,retriever_essentials,Retriever Essentials,6/2/2026,6/16/2026,undergraduate,service_interactions,97,interactions
+84,retriever_essentials,Retriever Essentials,6/19/2026,8/5/2026,undergraduate,unique_students,213,students
+85,retriever_essentials,Retriever Essentials,7/7/2026,7/14/2026,undergraduate,referrals_made,7,referrals
+86,retriever_essentials,Retriever Essentials,7/13/2026,8/22/2026,undergraduate,food_distributed_lb,1834.5,lb
+87,retriever_essentials,Retriever Essentials,6/14/2026,7/29/2026,graduate,service_interactions,108,interactions
+88,retriever_essentials,Retriever Essentials,7/4/2026,7/17/2026,graduate,unique_students,24,students
+89,retriever_essentials,Retriever Essentials,7/26/2026,8/19/2026,graduate,referrals_made,12,referrals
+90,retriever_essentials,Retriever Essentials,8/3/2026,8/14/2026,graduate,food_distributed_lb,218.5,lb
+91,retriever_essentials,Retriever Essentials,8/16/2026,10/9/2026,undergraduate,service_interactions,784,interactions
+92,retriever_essentials,Retriever Essentials,8/29/2026,9/16/2026,undergraduate,unique_students,184,students
+93,retriever_essentials,Retriever Essentials,9/11/2026,10/27/2026,undergraduate,referrals_made,104,referrals
+94,retriever_essentials,Retriever Essentials,9/23/2026,10/12/2026,undergraduate,food_distributed_lb,1768,lb
+95,retriever_essentials,Retriever Essentials,8/25/2026,9/30/2026,graduate,service_interactions,142,interactions
+96,retriever_essentials,Retriever Essentials,9/5/2026,10/24/2026,graduate,unique_students,146,students
+97,retriever_essentials,Retriever Essentials,9/28/2026,10/6/2026,graduate,referrals_made,6,referrals
+98,retriever_essentials,Retriever Essentials,10/2/2026,11/17/2026,graduate,food_distributed_lb,1248.5,lb
+99,retriever_essentials,Retriever Essentials,10/14/2026,11/9/2026,undergraduate,service_interactions,416,interactions
+100,retriever_essentials,Retriever Essentials,10/28/2026,12/15/2026,undergraduate,unique_students,438,students
+101,retriever_essentials,Retriever Essentials,11/6/2026,11/21/2026,undergraduate,referrals_made,34,referrals
+102,retriever_essentials,Retriever Essentials,11/13/2026,12/29/2026,undergraduate,food_distributed_lb,3928.5,lb
+103,retriever_essentials,Retriever Essentials,10/31/2026,11/24/2026,graduate,service_interactions,89,interactions
+104,retriever_essentials,Retriever Essentials,11/18/2026,12/23/2026,graduate,unique_students,94,students
+105,retriever_essentials,Retriever Essentials,12/2/2026,12/13/2026,graduate,referrals_made,5,referrals
+106,retriever_essentials,Retriever Essentials,11/25/2026,12/31/2026,graduate,food_distributed_lb,738.5,lb
+107,retriever_essentials,Retriever Essentials,12/7/2026,12/18/2026,undergraduate,unique_students,86,students
+108,retriever_essentials,Retriever Essentials,12/14/2026,12/30/2026,graduate,unique_students,27,students
+1001,retriever_care,Retriever CARE,10/4/2026,10/29/2026,undergraduate,students_assisted,142,students
+1002,retriever_care,Retriever CARE,9/22/2026,10/18/2026,undergraduate,care_referrals_received,65,referrals
+1003,retriever_care,Retriever CARE,10/8/2026,11/14/2026,undergraduate,case_management_meetings,186,meetings
+1004,retriever_care,Retriever CARE,10/13/2026,11/3/2026,undergraduate,cases_resolved,49,cases
+1005,retriever_care,Retriever CARE,9/28/2026,10/24/2026,graduate,students_assisted,35,students
+1006,retriever_care,Retriever CARE,10/6/2026,10/21/2026,graduate,care_referrals_received,16,referrals
+1007,retriever_care,Retriever CARE,10/17/2026,11/19/2026,graduate,case_management_meetings,46,meetings
+1008,retriever_care,Retriever CARE,10/25/2026,11/8/2026,graduate,cases_resolved,12,cases
+1009,retriever_care,Retriever CARE,11/3/2026,12/12/2026,undergraduate,students_assisted,158,students
+1010,retriever_care,Retriever CARE,10/26/2026,11/23/2026,undergraduate,care_referrals_received,72,referrals
+1011,retriever_care,Retriever CARE,11/7/2026,12/19/2026,undergraduate,case_management_meetings,205,meetings
+1012,retriever_care,Retriever CARE,11/15/2026,12/8/2026,undergraduate,cases_resolved,57,cases
+1013,retriever_care,Retriever CARE,11/2/2026,11/27/2026,graduate,students_assisted,39,students
+1014,retriever_care,Retriever CARE,11/11/2026,12/3/2026,graduate,care_referrals_received,18,referrals
+1015,retriever_care,Retriever CARE,10/29/2026,12/6/2026,graduate,case_management_meetings,51,meetings
+1016,retriever_care,Retriever CARE,11/21/2026,12/5/2026,graduate,cases_resolved,14,cases
+1017,retriever_care,Retriever CARE,6/4/2026,6/28/2026,undergraduate,students_assisted,94,students
+1018,retriever_care,Retriever CARE,6/13/2026,7/9/2026,undergraduate,care_referrals_received,43,referrals
+1019,retriever_care,Retriever CARE,5/26/2026,7/2/2026,undergraduate,case_management_meetings,119,meetings
+1020,retriever_care,Retriever CARE,6/19/2026,7/14/2026,undergraduate,cases_resolved,38,cases
+1021,retriever_care,Retriever CARE,7/3/2026,7/21/2026,graduate,students_assisted,23,students
+1022,retriever_care,Retriever CARE,6/27/2026,7/8/2026,graduate,care_referrals_received,11,referrals
+1023,retriever_care,Retriever CARE,7/12/2026,8/15/2026,graduate,case_management_meetings,30,meetings
+1024,retriever_care,Retriever CARE,7/24/2026,8/4/2026,graduate,cases_resolved,9,cases
+1025,retriever_care,Retriever CARE,1/6/2026,1/24/2026,undergraduate,students_assisted,71,students
+1026,retriever_care,Retriever CARE,1/14/2026,2/9/2026,undergraduate,care_referrals_received,32,referrals
+1027,retriever_care,Retriever CARE,1/3/2026,2/14/2026,undergraduate,case_management_meetings,89,meetings
+1028,retriever_care,Retriever CARE,1/22/2026,2/7/2026,undergraduate,cases_resolved,29,cases
+1029,retriever_care,Retriever CARE,1/9/2026,1/28/2026,graduate,students_assisted,18,students
+1030,retriever_care,Retriever CARE,1/18/2026,1/26/2026,graduate,care_referrals_received,8,referrals
+1031,retriever_care,Retriever CARE,1/27/2026,2/22/2026,graduate,case_management_meetings,22,meetings
+1032,retriever_care,Retriever CARE,2/4/2026,2/16/2026,graduate,cases_resolved,7,cases
+1033,retriever_care,Retriever CARE,2/11/2026,3/19/2026,undergraduate,students_assisted,151,students
+1034,retriever_care,Retriever CARE,2/5/2026,2/27/2026,undergraduate,care_referrals_received,69,referrals
+1035,retriever_care,Retriever CARE,2/18/2026,4/6/2026,undergraduate,case_management_meetings,194,meetings
+1036,retriever_care,Retriever CARE,3/2/2026,3/28/2026,undergraduate,cases_resolved,53,cases
+1037,retriever_care,Retriever CARE,2/9/2026,3/11/2026,graduate,students_assisted,38,students
+1038,retriever_care,Retriever CARE,2/24/2026,3/10/2026,graduate,care_referrals_received,17,referrals
+1039,retriever_care,Retriever CARE,3/6/2026,4/13/2026,graduate,case_management_meetings,49,meetings
+1040,retriever_care,Retriever CARE,3/17/2026,4/2/2026,graduate,cases_resolved,13,cases
+1041,retriever_care,Retriever CARE,4/8/2026,5/17/2026,undergraduate,students_assisted,166,students
+1042,retriever_care,Retriever CARE,3/29/2026,4/24/2026,undergraduate,care_referrals_received,76,referrals
+1043,retriever_care,Retriever CARE,4/16/2026,6/18/2026,undergraduate,case_management_meetings,218,meetings
+1044,retriever_care,Retriever CARE,5/7/2026,5/29/2026,undergraduate,cases_resolved,62,cases
+1045,retriever_care,Retriever CARE,8/19/2026,9/24/2026,graduate,students_assisted,42,students
+1046,retriever_care,Retriever CARE,8/26/2026,9/13/2026,graduate,care_referrals_received,19,referrals
+1047,retriever_care,Retriever CARE,9/3/2026,10/15/2026,graduate,case_management_meetings,55,meetings
+1048,retriever_care,Retriever CARE,9/17/2026,10/7/2026,graduate,cases_resolved,15,cases
+1049,retriever_care,Retriever CARE,1/7/2026,1/23/2026,undergraduate,students_assisted,48,students
+1050,retriever_care,Retriever CARE,1/12/2026,2/5/2026,undergraduate,care_referrals_received,41,referrals
+1051,retriever_care,Retriever CARE,1/19/2026,2/16/2026,undergraduate,case_management_meetings,112,meetings
+1052,retriever_care,Retriever CARE,1/25/2026,2/8/2026,undergraduate,cases_resolved,24,cases
+1053,retriever_care,Retriever CARE,1/4/2026,1/28/2026,graduate,students_assisted,21,students
+1054,retriever_care,Retriever CARE,1/16/2026,2/3/2026,graduate,care_referrals_received,9,referrals
+1055,retriever_care,Retriever CARE,1/22/2026,2/19/2026,graduate,case_management_meetings,37,meetings
+1056,retriever_care,Retriever CARE,2/2/2026,2/11/2026,graduate,cases_resolved,5,cases
+1057,retriever_care,Retriever CARE,2/14/2026,3/21/2026,undergraduate,students_assisted,184,students
+1058,retriever_care,Retriever CARE,2/23/2026,3/17/2026,undergraduate,care_referrals_received,58,referrals
+1059,retriever_care,Retriever CARE,3/4/2026,4/12/2026,undergraduate,case_management_meetings,278,meetings
+1060,retriever_care,Retriever CARE,3/11/2026,3/25/2026,undergraduate,cases_resolved,32,cases
+1061,retriever_care,Retriever CARE,2/18/2026,3/29/2026,graduate,students_assisted,54,students
+1062,retriever_care,Retriever CARE,3/7/2026,3/19/2026,graduate,care_referrals_received,8,referrals
+1063,retriever_care,Retriever CARE,3/15/2026,4/7/2026,graduate,case_management_meetings,43,meetings
+1064,retriever_care,Retriever CARE,3/24/2026,4/18/2026,graduate,cases_resolved,13,cases
+1065,retriever_care,Retriever CARE,4/3/2026,5/22/2026,undergraduate,students_assisted,267,students
+1066,retriever_care,Retriever CARE,4/16/2026,5/9/2026,undergraduate,care_referrals_received,64,referrals
+1067,retriever_care,Retriever CARE,4/8/2026,6/2/2026,undergraduate,case_management_meetings,376,meetings
+1068,retriever_care,Retriever CARE,5/4/2026,5/28/2026,undergraduate,cases_resolved,56,cases
+1069,retriever_care,Retriever CARE,4/21/2026,6/7/2026,graduate,students_assisted,68,students
+1070,retriever_care,Retriever CARE,5/12/2026,5/23/2026,graduate,care_referrals_received,7,referrals
+1071,retriever_care,Retriever CARE,4/29/2026,5/31/2026,graduate,case_management_meetings,61,meetings
+1072,retriever_care,Retriever CARE,5/19/2026,6/14/2026,graduate,cases_resolved,17,cases
+1073,retriever_care,Retriever CARE,6/8/2026,6/27/2026,undergraduate,students_assisted,62,students
+1074,retriever_care,Retriever CARE,6/17/2026,7/22/2026,undergraduate,care_referrals_received,46,referrals
+1075,retriever_care,Retriever CARE,7/3/2026,7/16/2026,undergraduate,case_management_meetings,53,meetings
+1076,retriever_care,Retriever CARE,7/11/2026,8/9/2026,undergraduate,cases_resolved,28,cases
+1077,retriever_care,Retriever CARE,6/24/2026,7/8/2026,graduate,students_assisted,14,students
+1078,retriever_care,Retriever CARE,7/6/2026,8/3/2026,graduate,care_referrals_received,12,referrals
+1079,retriever_care,Retriever CARE,7/19/2026,8/24/2026,graduate,case_management_meetings,48,meetings
+1080,retriever_care,Retriever CARE,8/2/2026,8/11/2026,graduate,cases_resolved,4,cases
+1081,retriever_care,Retriever CARE,8/18/2026,9/29/2026,undergraduate,students_assisted,238,students
+1082,retriever_care,Retriever CARE,8/27/2026,10/6/2026,undergraduate,care_referrals_received,108,referrals
+1083,retriever_care,Retriever CARE,9/9/2026,9/26/2026,undergraduate,case_management_meetings,137,meetings
+1084,retriever_care,Retriever CARE,9/14/2026,10/23/2026,undergraduate,cases_resolved,83,cases
+1085,retriever_care,Retriever CARE,8/31/2026,9/18/2026,graduate,students_assisted,29,students
+1086,retriever_care,Retriever CARE,9/7/2026,10/14/2026,graduate,care_referrals_received,26,referrals
+1087,retriever_care,Retriever CARE,9/21/2026,11/2/2026,graduate,case_management_meetings,89,meetings
+1088,retriever_care,Retriever CARE,10/3/2026,10/17/2026,graduate,cases_resolved,8,cases
+1089,retriever_care,Retriever CARE,10/8/2026,11/26/2026,undergraduate,students_assisted,291,students
+1090,retriever_care,Retriever CARE,10/19/2026,11/7/2026,undergraduate,care_referrals_received,51,referrals
+1091,retriever_care,Retriever CARE,11/3/2026,12/18/2026,undergraduate,case_management_meetings,294,meetings
+1092,retriever_care,Retriever CARE,11/16/2026,12/9/2026,undergraduate,cases_resolved,43,cases
+1093,retriever_care,Retriever CARE,10/24/2026,12/5/2026,graduate,students_assisted,63,students
+1094,retriever_care,Retriever CARE,11/8/2026,11/29/2026,graduate,care_referrals_received,15,referrals
+1095,retriever_care,Retriever CARE,11/21/2026,12/28/2026,graduate,case_management_meetings,57,meetings
+1096,retriever_care,Retriever CARE,12/4/2026,12/16/2026,graduate,cases_resolved,6,cases
+1097,retriever_care,Retriever CARE,10/29/2026,12/30/2026,undergraduate,students_assisted,324,students
+1098,retriever_care,Retriever CARE,12/11/2026,12/29/2026,graduate,students_assisted,19,students
+1145,graduate_student_life,Graduate Student Life,9/23/2026,10/18/2026,undergraduate,graduate_student_participation,0,students
+1146,graduate_student_life,Graduate Student Life,10/7/2026,10/21/2026,undergraduate,professional_development_workshops,0,workshops
+1147,graduate_student_life,Graduate Student Life,10/12/2026,11/8/2026,undergraduate,graduate_student_events_hosted,0,events
+1148,graduate_student_life,Graduate Student Life,9/29/2026,11/13/2026,undergraduate,student_satisfaction,,percentage
+1149,graduate_student_life,Graduate Student Life,10/4/2026,11/2/2026,graduate,graduate_student_participation,215,students
+1150,graduate_student_life,Graduate Student Life,10/16/2026,11/19/2026,graduate,professional_development_workshops,7,workshops
+1151,graduate_student_life,Graduate Student Life,9/26/2026,10/30/2026,graduate,graduate_student_events_hosted,10,events
+1152,graduate_student_life,Graduate Student Life,10/9/2026,10/27/2026,graduate,student_satisfaction,92.4,percentage
+1153,graduate_student_life,Graduate Student Life,11/3/2026,12/14/2026,undergraduate,graduate_student_participation,0,students
+1154,graduate_student_life,Graduate Student Life,10/28/2026,11/11/2026,undergraduate,professional_development_workshops,0,workshops
+1155,graduate_student_life,Graduate Student Life,11/17/2026,12/8/2026,undergraduate,graduate_student_events_hosted,0,events
+1156,graduate_student_life,Graduate Student Life,11/9/2026,12/23/2026,undergraduate,student_satisfaction,,percentage
+1157,graduate_student_life,Graduate Student Life,11/5/2026,12/10/2026,graduate,graduate_student_participation,238,students
+1158,graduate_student_life,Graduate Student Life,10/31/2026,11/28/2026,graduate,professional_development_workshops,8,workshops
+1159,graduate_student_life,Graduate Student Life,11/13/2026,12/19/2026,graduate,graduate_student_events_hosted,11,events
+1160,graduate_student_life,Graduate Student Life,11/22/2026,12/4/2026,graduate,student_satisfaction,94.1,percentage
+1161,graduate_student_life,Graduate Student Life,6/8/2026,7/17/2026,undergraduate,graduate_student_participation,0,students
+1162,graduate_student_life,Graduate Student Life,6/19/2026,6/27/2026,undergraduate,professional_development_workshops,0,workshops
+1163,graduate_student_life,Graduate Student Life,7/2/2026,8/11/2026,undergraduate,graduate_student_events_hosted,0,events
+1164,graduate_student_life,Graduate Student Life,6/24/2026,7/29/2026,undergraduate,student_satisfaction,,percentage
+1165,graduate_student_life,Graduate Student Life,7/6/2026,7/31/2026,graduate,graduate_student_participation,105,students
+1166,graduate_student_life,Graduate Student Life,6/29/2026,7/15/2026,graduate,professional_development_workshops,3,workshops
+1167,graduate_student_life,Graduate Student Life,7/18/2026,8/9/2026,graduate,graduate_student_events_hosted,4,events
+1168,graduate_student_life,Graduate Student Life,8/3/2026,8/14/2026,graduate,student_satisfaction,91.8,percentage
+1169,graduate_student_life,Graduate Student Life,1/3/2026,2/12/2026,undergraduate,graduate_student_participation,0,students
+1170,graduate_student_life,Graduate Student Life,1/11/2026,1/19/2026,undergraduate,professional_development_workshops,0,workshops
+1171,graduate_student_life,Graduate Student Life,1/22/2026,2/18/2026,undergraduate,graduate_student_events_hosted,0,events
+1172,graduate_student_life,Graduate Student Life,1/8/2026,2/25/2026,undergraduate,student_satisfaction,,percentage
+1173,graduate_student_life,Graduate Student Life,1/6/2026,1/28/2026,graduate,graduate_student_participation,82,students
+1174,graduate_student_life,Graduate Student Life,1/17/2026,2/4/2026,graduate,professional_development_workshops,2,workshops
+1175,graduate_student_life,Graduate Student Life,1/24/2026,2/15/2026,graduate,graduate_student_events_hosted,3,events
+1176,graduate_student_life,Graduate Student Life,2/2/2026,2/10/2026,graduate,student_satisfaction,90.6,percentage
+1177,graduate_student_life,Graduate Student Life,2/9/2026,3/24/2026,undergraduate,graduate_student_participation,0,students
+1178,graduate_student_life,Graduate Student Life,2/16/2026,2/27/2026,undergraduate,professional_development_workshops,0,workshops
+1179,graduate_student_life,Graduate Student Life,2/23/2026,4/7/2026,undergraduate,graduate_student_events_hosted,0,events
+1180,graduate_student_life,Graduate Student Life,3/5/2026,3/19/2026,undergraduate,student_satisfaction,,percentage
+1181,graduate_student_life,Graduate Student Life,2/12/2026,3/16/2026,graduate,graduate_student_participation,246,students
+1182,graduate_student_life,Graduate Student Life,2/26/2026,3/29/2026,graduate,professional_development_workshops,9,workshops
+1183,graduate_student_life,Graduate Student Life,3/3/2026,4/11/2026,graduate,graduate_student_events_hosted,12,events
+1184,graduate_student_life,Graduate Student Life,3/14/2026,3/22/2026,graduate,student_satisfaction,95.2,percentage
+1185,graduate_student_life,Graduate Student Life,4/6/2026,5/28/2026,undergraduate,graduate_student_participation,0,students
+1186,graduate_student_life,Graduate Student Life,4/17/2026,5/3/2026,undergraduate,professional_development_workshops,0,workshops
+1187,graduate_student_life,Graduate Student Life,5/9/2026,6/21/2026,undergraduate,graduate_student_events_hosted,0,events
+1188,graduate_student_life,Graduate Student Life,8/21/2026,9/30/2026,undergraduate,student_satisfaction,,percentage
+1189,graduate_student_life,Graduate Student Life,4/12/2026,5/24/2026,graduate,graduate_student_participation,271,students
+1190,graduate_student_life,Graduate Student Life,4/28/2026,6/5/2026,graduate,professional_development_workshops,10,workshops
+1191,graduate_student_life,Graduate Student Life,8/25/2026,10/16/2026,graduate,graduate_student_events_hosted,13,events
+1192,graduate_student_life,Graduate Student Life,9/11/2026,9/27/2026,graduate,student_satisfaction,94.7,percentage
+1193,graduate_student_life,Graduate Student Life,1/5/2026,1/21/2026,undergraduate,graduate_student_participation,0,students
+1194,graduate_student_life,Graduate Student Life,1/14/2026,2/8/2026,undergraduate,professional_development_workshops,0,workshops
+1195,graduate_student_life,Graduate Student Life,1/26/2026,2/17/2026,undergraduate,graduate_student_events_hosted,0,events
+1196,graduate_student_life,Graduate Student Life,1/9/2026,2/23/2026,undergraduate,student_satisfaction,,percentage
+1197,graduate_student_life,Graduate Student Life,1/12/2026,2/19/2026,graduate,graduate_student_participation,138,students
+1198,graduate_student_life,Graduate Student Life,1/23/2026,2/6/2026,graduate,professional_development_workshops,4,workshops
+1199,graduate_student_life,Graduate Student Life,2/3/2026,2/27/2026,graduate,graduate_student_events_hosted,9,events
+1200,graduate_student_life,Graduate Student Life,2/11/2026,2/24/2026,graduate,student_satisfaction,93.2,percentage
+1201,graduate_student_life,Graduate Student Life,2/18/2026,3/29/2026,undergraduate,graduate_student_participation,0,students
+1202,graduate_student_life,Graduate Student Life,3/2/2026,3/13/2026,undergraduate,professional_development_workshops,0,workshops
+1203,graduate_student_life,Graduate Student Life,3/11/2026,4/16/2026,undergraduate,graduate_student_events_hosted,0,events
+1204,graduate_student_life,Graduate Student Life,2/25/2026,3/18/2026,undergraduate,student_satisfaction,,percentage
+1205,graduate_student_life,Graduate Student Life,2/21/2026,4/5/2026,graduate,graduate_student_participation,368,students
+1206,graduate_student_life,Graduate Student Life,3/7/2026,3/24/2026,graduate,professional_development_workshops,6,workshops
+1207,graduate_student_life,Graduate Student Life,3/19/2026,4/27/2026,graduate,graduate_student_events_hosted,17,events
+1208,graduate_student_life,Graduate Student Life,3/28/2026,4/9/2026,graduate,student_satisfaction,95.6,percentage
+1209,graduate_student_life,Graduate Student Life,4/3/2026,5/21/2026,undergraduate,graduate_student_participation,0,students
+1210,graduate_student_life,Graduate Student Life,4/19/2026,5/6/2026,undergraduate,professional_development_workshops,0,workshops
+1211,graduate_student_life,Graduate Student Life,5/2/2026,6/14/2026,undergraduate,graduate_student_events_hosted,0,events
+1212,graduate_student_life,Graduate Student Life,4/26/2026,5/17/2026,undergraduate,student_satisfaction,,percentage
+1213,graduate_student_life,Graduate Student Life,4/9/2026,6/7/2026,graduate,graduate_student_participation,487,students
+1214,graduate_student_life,Graduate Student Life,4/23/2026,5/30/2026,graduate,professional_development_workshops,13,workshops
+1215,graduate_student_life,Graduate Student Life,5/11/2026,5/26/2026,graduate,graduate_student_events_hosted,6,events
+1216,graduate_student_life,Graduate Student Life,5/19/2026,6/3/2026,graduate,student_satisfaction,96.1,percentage
+1217,graduate_student_life,Graduate Student Life,6/5/2026,6/22/2026,undergraduate,graduate_student_participation,0,students
+1218,graduate_student_life,Graduate Student Life,6/17/2026,7/28/2026,undergraduate,professional_development_workshops,0,workshops
+1219,graduate_student_life,Graduate Student Life,7/4/2026,7/12/2026,undergraduate,graduate_student_events_hosted,0,events
+1220,graduate_student_life,Graduate Student Life,7/16/2026,8/19/2026,undergraduate,student_satisfaction,,percentage
+1221,graduate_student_life,Graduate Student Life,6/12/2026,7/24/2026,graduate,graduate_student_participation,154,students
+1222,graduate_student_life,Graduate Student Life,6/28/2026,7/9/2026,graduate,professional_development_workshops,2,workshops
+1223,graduate_student_life,Graduate Student Life,7/13/2026,8/22/2026,graduate,graduate_student_events_hosted,8,events
+1224,graduate_student_life,Graduate Student Life,7/27/2026,8/8/2026,graduate,student_satisfaction,89.7,percentage
+1225,graduate_student_life,Graduate Student Life,8/17/2026,9/28/2026,undergraduate,graduate_student_participation,0,students
+1226,graduate_student_life,Graduate Student Life,8/29/2026,9/14/2026,undergraduate,professional_development_workshops,0,workshops
+1227,graduate_student_life,Graduate Student Life,9/8/2026,10/23/2026,undergraduate,graduate_student_events_hosted,0,events
+1228,graduate_student_life,Graduate Student Life,9/21/2026,10/5/2026,undergraduate,student_satisfaction,,percentage
+1229,graduate_student_life,Graduate Student Life,8/24/2026,10/18/2026,graduate,graduate_student_participation,512,students
+1230,graduate_student_life,Graduate Student Life,9/3/2026,9/25/2026,graduate,professional_development_workshops,8,workshops
+1231,graduate_student_life,Graduate Student Life,9/16/2026,10/29/2026,graduate,graduate_student_events_hosted,19,events
+1232,graduate_student_life,Graduate Student Life,10/2/2026,10/12/2026,graduate,student_satisfaction,94.3,percentage
+1233,graduate_student_life,Graduate Student Life,10/11/2026,11/24/2026,undergraduate,graduate_student_participation,0,students
+1234,graduate_student_life,Graduate Student Life,10/27/2026,11/8/2026,undergraduate,professional_development_workshops,0,workshops
+1235,graduate_student_life,Graduate Student Life,11/5/2026,12/18/2026,undergraduate,graduate_student_events_hosted,0,events
+1236,graduate_student_life,Graduate Student Life,11/19/2026,12/7/2026,undergraduate,student_satisfaction,,percentage
+1237,graduate_student_life,Graduate Student Life,10/16/2026,12/13/2026,graduate,graduate_student_participation,463,students
+1238,graduate_student_life,Graduate Student Life,11/2/2026,12/4/2026,graduate,professional_development_workshops,11,workshops
+1239,graduate_student_life,Graduate Student Life,11/14/2026,12/22/2026,graduate,graduate_student_events_hosted,12,events
+1240,graduate_student_life,Graduate Student Life,12/3/2026,12/17/2026,graduate,student_satisfaction,92.8,percentage
+1241,graduate_student_life,Graduate Student Life,12/8/2026,12/29/2026,undergraduate,graduate_student_participation,0,students
+1242,graduate_student_life,Graduate Student Life,12/11/2026,12/30/2026,graduate,graduate_student_participation,76,students
+1243,mosaic_center,Mosaic Center,9/23/2026,10/27/2026,undergraduate,center_visits,410,visits
+1244,mosaic_center,Mosaic Center,10/6/2026,10/29/2026,undergraduate,cultural_programs_hosted,9,programs
+1245,mosaic_center,Mosaic Center,9/28/2026,11/4/2026,undergraduate,event_attendance,265,attendees
+1246,mosaic_center,Mosaic Center,10/12/2026,11/2/2026,undergraduate,diversity_and_inclusion_workshops,5,workshops
+1247,mosaic_center,Mosaic Center,10/3/2026,10/31/2026,graduate,center_visits,92,visits
+1248,mosaic_center,Mosaic Center,10/17/2026,11/12/2026,graduate,cultural_programs_hosted,4,programs
+1249,mosaic_center,Mosaic Center,9/26/2026,10/24/2026,graduate,event_attendance,61,attendees
+1250,mosaic_center,Mosaic Center,10/21/2026,11/7/2026,graduate,diversity_and_inclusion_workshops,2,workshops
+1251,mosaic_center,Mosaic Center,10/29/2026,12/3/2026,undergraduate,center_visits,385,visits
+1252,mosaic_center,Mosaic Center,11/7/2026,11/28/2026,undergraduate,cultural_programs_hosted,8,programs
+1253,mosaic_center,Mosaic Center,11/12/2026,12/17/2026,undergraduate,event_attendance,238,attendees
+1254,mosaic_center,Mosaic Center,11/19/2026,12/8/2026,undergraduate,diversity_and_inclusion_workshops,4,workshops
+1255,mosaic_center,Mosaic Center,11/3/2026,11/26/2026,graduate,center_visits,86,visits
+1256,mosaic_center,Mosaic Center,10/28/2026,11/21/2026,graduate,cultural_programs_hosted,3,programs
+1257,mosaic_center,Mosaic Center,11/14/2026,12/9/2026,graduate,event_attendance,54,attendees
+1258,mosaic_center,Mosaic Center,11/24/2026,12/12/2026,graduate,diversity_and_inclusion_workshops,2,workshops
+1259,mosaic_center,Mosaic Center,6/7/2026,7/12/2026,undergraduate,center_visits,165,visits
+1260,mosaic_center,Mosaic Center,6/19/2026,7/3/2026,undergraduate,cultural_programs_hosted,3,programs
+1261,mosaic_center,Mosaic Center,6/28/2026,8/4/2026,undergraduate,event_attendance,98,attendees
+1262,mosaic_center,Mosaic Center,7/8/2026,7/24/2026,undergraduate,diversity_and_inclusion_workshops,2,workshops
+1263,mosaic_center,Mosaic Center,6/13/2026,7/6/2026,graduate,center_visits,37,visits
+1264,mosaic_center,Mosaic Center,7/2/2026,7/11/2026,graduate,cultural_programs_hosted,1,programs
+1265,mosaic_center,Mosaic Center,7/16/2026,8/9/2026,graduate,event_attendance,22,attendees
+1266,mosaic_center,Mosaic Center,7/27/2026,8/8/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1267,mosaic_center,Mosaic Center,1/4/2026,1/25/2026,undergraduate,center_visits,120,visits
+1268,mosaic_center,Mosaic Center,1/13/2026,2/7/2026,undergraduate,cultural_programs_hosted,2,programs
+1269,mosaic_center,Mosaic Center,1/8/2026,2/14/2026,undergraduate,event_attendance,72,attendees
+1270,mosaic_center,Mosaic Center,1/24/2026,2/5/2026,undergraduate,diversity_and_inclusion_workshops,1,workshops
+1271,mosaic_center,Mosaic Center,1/6/2026,1/29/2026,graduate,center_visits,27,visits
+1272,mosaic_center,Mosaic Center,1/18/2026,1/27/2026,graduate,cultural_programs_hosted,1,programs
+1273,mosaic_center,Mosaic Center,1/22/2026,2/18/2026,graduate,event_attendance,16,attendees
+1274,mosaic_center,Mosaic Center,2/2/2026,2/12/2026,graduate,diversity_and_inclusion_workshops,0,workshops
+1275,mosaic_center,Mosaic Center,2/9/2026,3/17/2026,undergraduate,center_visits,435,visits
+1276,mosaic_center,Mosaic Center,2/17/2026,3/8/2026,undergraduate,cultural_programs_hosted,10,programs
+1277,mosaic_center,Mosaic Center,2/23/2026,4/2/2026,undergraduate,event_attendance,290,attendees
+1278,mosaic_center,Mosaic Center,3/4/2026,3/26/2026,undergraduate,diversity_and_inclusion_workshops,6,workshops
+1279,mosaic_center,Mosaic Center,2/11/2026,3/12/2026,graduate,center_visits,98,visits
+1280,mosaic_center,Mosaic Center,2/26/2026,3/19/2026,graduate,cultural_programs_hosted,4,programs
+1281,mosaic_center,Mosaic Center,3/8/2026,4/13/2026,graduate,event_attendance,66,attendees
+1282,mosaic_center,Mosaic Center,3/15/2026,3/30/2026,graduate,diversity_and_inclusion_workshops,3,workshops
+1283,mosaic_center,Mosaic Center,4/5/2026,5/19/2026,undergraduate,center_visits,462,visits
+1284,mosaic_center,Mosaic Center,3/29/2026,4/28/2026,undergraduate,cultural_programs_hosted,11,programs
+1285,mosaic_center,Mosaic Center,4/17/2026,6/8/2026,undergraduate,event_attendance,315,attendees
+1286,mosaic_center,Mosaic Center,5/3/2026,5/27/2026,undergraduate,diversity_and_inclusion_workshops,6,workshops
+1287,mosaic_center,Mosaic Center,8/21/2026,9/27/2026,graduate,center_visits,104,visits
+1288,mosaic_center,Mosaic Center,8/29/2026,9/18/2026,graduate,cultural_programs_hosted,5,programs
+1289,mosaic_center,Mosaic Center,9/7/2026,10/16/2026,graduate,event_attendance,71,attendees
+1290,mosaic_center,Mosaic Center,9/19/2026,10/8/2026,graduate,diversity_and_inclusion_workshops,3,workshops
+1291,mosaic_center,Mosaic Center,1/3/2026,1/17/2026,undergraduate,center_visits,64,visits
+1292,mosaic_center,Mosaic Center,1/16/2026,2/21/2026,undergraduate,cultural_programs_hosted,7,programs
+1293,mosaic_center,Mosaic Center,1/27/2026,2/24/2026,undergraduate,event_attendance,192,attendees
+1294,mosaic_center,Mosaic Center,1/11/2026,1/23/2026,undergraduate,diversity_and_inclusion_workshops,1,workshops
+1295,mosaic_center,Mosaic Center,1/19/2026,2/16/2026,graduate,center_visits,58,visits
+1296,mosaic_center,Mosaic Center,1/28/2026,2/9/2026,graduate,cultural_programs_hosted,2,programs
+1297,mosaic_center,Mosaic Center,2/4/2026,3/5/2026,graduate,event_attendance,57,attendees
+1298,mosaic_center,Mosaic Center,2/13/2026,2/23/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1299,mosaic_center,Mosaic Center,2/18/2026,4/9/2026,undergraduate,center_visits,746,visits
+1300,mosaic_center,Mosaic Center,3/2/2026,3/18/2026,undergraduate,cultural_programs_hosted,6,programs
+1301,mosaic_center,Mosaic Center,3/11/2026,4/24/2026,undergraduate,event_attendance,438,attendees
+1302,mosaic_center,Mosaic Center,3/22/2026,4/5/2026,undergraduate,diversity_and_inclusion_workshops,3,workshops
+1303,mosaic_center,Mosaic Center,2/27/2026,4/16/2026,graduate,center_visits,173,visits
+1304,mosaic_center,Mosaic Center,3/13/2026,3/25/2026,graduate,cultural_programs_hosted,2,programs
+1305,mosaic_center,Mosaic Center,3/26/2026,5/3/2026,graduate,event_attendance,96,attendees
+1306,mosaic_center,Mosaic Center,4/2/2026,4/21/2026,graduate,diversity_and_inclusion_workshops,2,workshops
+1307,mosaic_center,Mosaic Center,4/9/2026,4/23/2026,undergraduate,center_visits,228,visits
+1308,mosaic_center,Mosaic Center,4/21/2026,6/14/2026,undergraduate,cultural_programs_hosted,17,programs
+1309,mosaic_center,Mosaic Center,5/6/2026,5/24/2026,undergraduate,event_attendance,184,attendees
+1310,mosaic_center,Mosaic Center,4/29/2026,6/19/2026,undergraduate,diversity_and_inclusion_workshops,10,workshops
+1311,mosaic_center,Mosaic Center,4/14/2026,5/22/2026,graduate,center_visits,136,visits
+1312,mosaic_center,Mosaic Center,5/9/2026,6/3/2026,graduate,cultural_programs_hosted,4,programs
+1313,mosaic_center,Mosaic Center,5/17/2026,6/27/2026,graduate,event_attendance,83,attendees
+1314,mosaic_center,Mosaic Center,5/26/2026,6/7/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1315,mosaic_center,Mosaic Center,6/4/2026,6/18/2026,undergraduate,center_visits,78,visits
+1316,mosaic_center,Mosaic Center,6/23/2026,8/6/2026,undergraduate,cultural_programs_hosted,6,programs
+1317,mosaic_center,Mosaic Center,7/5/2026,7/19/2026,undergraduate,event_attendance,49,attendees
+1318,mosaic_center,Mosaic Center,7/14/2026,8/23/2026,undergraduate,diversity_and_inclusion_workshops,4,workshops
+1319,mosaic_center,Mosaic Center,6/16/2026,7/29/2026,graduate,center_visits,63,visits
+1320,mosaic_center,Mosaic Center,7/9/2026,7/17/2026,graduate,cultural_programs_hosted,1,programs
+1321,mosaic_center,Mosaic Center,7/23/2026,8/28/2026,graduate,event_attendance,38,attendees
+1322,mosaic_center,Mosaic Center,8/2/2026,8/15/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1323,mosaic_center,Mosaic Center,8/17/2026,10/11/2026,undergraduate,center_visits,892,visits
+1324,mosaic_center,Mosaic Center,8/26/2026,9/16/2026,undergraduate,cultural_programs_hosted,8,programs
+1325,mosaic_center,Mosaic Center,9/5/2026,10/24/2026,undergraduate,event_attendance,526,attendees
+1326,mosaic_center,Mosaic Center,9/14/2026,10/2/2026,undergraduate,diversity_and_inclusion_workshops,4,workshops
+1327,mosaic_center,Mosaic Center,8/24/2026,10/7/2026,graduate,center_visits,184,visits
+1328,mosaic_center,Mosaic Center,9/3/2026,9/29/2026,graduate,cultural_programs_hosted,5,programs
+1329,mosaic_center,Mosaic Center,9/22/2026,11/8/2026,graduate,event_attendance,128,attendees
+1330,mosaic_center,Mosaic Center,10/4/2026,10/15/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1331,mosaic_center,Mosaic Center,10/9/2026,11/23/2026,undergraduate,center_visits,683,visits
+1332,mosaic_center,Mosaic Center,10/24/2026,11/11/2026,undergraduate,cultural_programs_hosted,6,programs
+1333,mosaic_center,Mosaic Center,11/5/2026,12/18/2026,undergraduate,event_attendance,327,attendees
+1334,mosaic_center,Mosaic Center,11/17/2026,12/6/2026,undergraduate,diversity_and_inclusion_workshops,3,workshops
+1335,mosaic_center,Mosaic Center,10/18/2026,12/14/2026,graduate,center_visits,207,visits
+1336,mosaic_center,Mosaic Center,11/2/2026,12/4/2026,graduate,cultural_programs_hosted,6,programs
+1337,mosaic_center,Mosaic Center,11/21/2026,12/29/2026,graduate,event_attendance,74,attendees
+1338,mosaic_center,Mosaic Center,12/3/2026,12/13/2026,graduate,diversity_and_inclusion_workshops,1,workshops
+1339,mosaic_center,Mosaic Center,12/8/2026,12/27/2026,undergraduate,center_visits,103,visits
+1340,mosaic_center,Mosaic Center,12/15/2026,12/31/2026,graduate,center_visits,24,visits
+1341,pride_center,Pride Center,9/24/2026,10/29/2026,undergraduate,center_visits,320.0,visits
+1342,pride_center,Pride Center,10/7/2026,11/12/2026,undergraduate,event_attendance,185.0,attendees
+1343,pride_center,Pride Center,9/29/2026,10/21/2026,undergraduate,lgbtq_programs_hosted,8.0,programs
+1344,pride_center,Pride Center,10/14/2026,10/26/2026,undergraduate,student_satisfaction,94.2,percentage
+1345,pride_center,Pride Center,10/3/2026,11/5/2026,graduate,center_visits,64.0,visits
+1346,pride_center,Pride Center,10/18/2026,11/9/2026,graduate,event_attendance,38.0,attendees
+1347,pride_center,Pride Center,9/26/2026,10/17/2026,graduate,lgbtq_programs_hosted,3.0,programs
+1348,pride_center,Pride Center,10/23/2026,11/3/2026,graduate,student_satisfaction,93.5,percentage
+1349,pride_center,Pride Center,10/28/2026,12/4/2026,undergraduate,center_visits,287.0,visits
+1350,pride_center,Pride Center,11/6/2026,11/29/2026,undergraduate,event_attendance,162.0,attendees
+1351,pride_center,Pride Center,11/13/2026,12/16/2026,undergraduate,lgbtq_programs_hosted,6.0,programs
+1352,pride_center,Pride Center,11/21/2026,12/7/2026,undergraduate,student_satisfaction,92.8,percentage
+1353,pride_center,Pride Center,11/2/2026,11/27/2026,graduate,center_visits,57.0,visits
+1354,pride_center,Pride Center,10/31/2026,11/24/2026,graduate,event_attendance,32.0,attendees
+1355,pride_center,Pride Center,11/17/2026,12/9/2026,graduate,lgbtq_programs_hosted,2.0,programs
+1356,pride_center,Pride Center,11/26/2026,12/11/2026,graduate,student_satisfaction,94.1,percentage
+1357,pride_center,Pride Center,6/9/2026,7/18/2026,undergraduate,center_visits,128.0,visits
+1358,pride_center,Pride Center,6/21/2026,7/9/2026,undergraduate,event_attendance,74.0,attendees
+1359,pride_center,Pride Center,7/3/2026,8/7/2026,undergraduate,lgbtq_programs_hosted,3.0,programs
+1360,pride_center,Pride Center,7/12/2026,7/24/2026,undergraduate,student_satisfaction,93.1,percentage
+1361,pride_center,Pride Center,6/16/2026,7/11/2026,graduate,center_visits,26.0,visits
+1362,pride_center,Pride Center,7/5/2026,7/20/2026,graduate,event_attendance,15.0,attendees
+1363,pride_center,Pride Center,7/19/2026,8/13/2026,graduate,lgbtq_programs_hosted,1.0,programs
+1364,pride_center,Pride Center,7/28/2026,8/8/2026,graduate,student_satisfaction,92.0,percentage
+1365,pride_center,Pride Center,1/4/2026,1/23/2026,undergraduate,center_visits,95.0,visits
+1366,pride_center,Pride Center,1/12/2026,2/6/2026,undergraduate,event_attendance,48.0,attendees
+1367,pride_center,Pride Center,1/19/2026,2/14/2026,undergraduate,lgbtq_programs_hosted,2.0,programs
+1368,pride_center,Pride Center,1/25/2026,2/4/2026,undergraduate,student_satisfaction,91.5,percentage
+1369,pride_center,Pride Center,1/7/2026,1/29/2026,graduate,center_visits,19.0,visits
+1370,pride_center,Pride Center,1/16/2026,1/26/2026,graduate,event_attendance,10.0,attendees
+1371,pride_center,Pride Center,1/28/2026,2/19/2026,graduate,lgbtq_programs_hosted,1.0,programs
+1372,pride_center,Pride Center,2/3/2026,2/12/2026,graduate,student_satisfaction,90.5,percentage
+1373,pride_center,Pride Center,2/8/2026,3/18/2026,undergraduate,center_visits,310.0,visits
+1374,pride_center,Pride Center,2/17/2026,3/9/2026,undergraduate,event_attendance,178.0,attendees
+1375,pride_center,Pride Center,2/24/2026,4/3/2026,undergraduate,lgbtq_programs_hosted,7.0,programs
+1376,pride_center,Pride Center,3/5/2026,3/27/2026,undergraduate,student_satisfaction,95.0,percentage
+1377,pride_center,Pride Center,2/11/2026,3/14/2026,graduate,center_visits,62.0,visits
+1378,pride_center,Pride Center,2/27/2026,3/21/2026,graduate,event_attendance,36.0,attendees
+1379,pride_center,Pride Center,3/9/2026,4/15/2026,graduate,lgbtq_programs_hosted,3.0,programs
+1380,pride_center,Pride Center,3/16/2026,3/31/2026,graduate,student_satisfaction,94.8,percentage
+1381,pride_center,Pride Center,4/6/2026,5/22/2026,undergraduate,center_visits,356.0,visits
+1382,pride_center,Pride Center,3/30/2026,4/29/2026,undergraduate,event_attendance,210.0,attendees
+1383,pride_center,Pride Center,4/18/2026,6/9/2026,undergraduate,lgbtq_programs_hosted,9.0,programs
+1384,pride_center,Pride Center,5/4/2026,5/28/2026,undergraduate,student_satisfaction,94.6,percentage
+1385,pride_center,Pride Center,8/22/2026,9/28/2026,graduate,center_visits,71.0,visits
+1386,pride_center,Pride Center,8/30/2026,9/19/2026,graduate,event_attendance,42.0,attendees
+1387,pride_center,Pride Center,9/8/2026,10/17/2026,graduate,lgbtq_programs_hosted,4.0,programs
+1388,pride_center,Pride Center,9/20/2026,10/9/2026,graduate,student_satisfaction,95.2,percentage
+1389,pride_center,Pride Center,1/2/2026,1/14/2026,undergraduate,center_visits,48.0,visits
+1390,pride_center,Pride Center,1/15/2026,2/23/2026,undergraduate,event_attendance,198.0,attendees
+1391,pride_center,Pride Center,1/26/2026,2/18/2026,undergraduate,lgbtq_programs_hosted,5.0,programs
+1392,pride_center,Pride Center,1/9/2026,1/20/2026,undergraduate,student_satisfaction,90.8,percentage
+1393,pride_center,Pride Center,1/21/2026,2/16/2026,graduate,center_visits,43.0,visits
+1394,pride_center,Pride Center,1/30/2026,2/11/2026,graduate,event_attendance,18.0,attendees
+1395,pride_center,Pride Center,2/5/2026,3/7/2026,graduate,lgbtq_programs_hosted,4.0,programs
+1396,pride_center,Pride Center,2/14/2026,2/25/2026,graduate,student_satisfaction,92.7,percentage
+1397,pride_center,Pride Center,2/19/2026,4/12/2026,undergraduate,center_visits,628.0,visits
+1398,pride_center,Pride Center,3/3/2026,3/19/2026,undergraduate,event_attendance,124.0,attendees
+1399,pride_center,Pride Center,3/12/2026,4/25/2026,undergraduate,lgbtq_programs_hosted,14.0,programs
+1400,pride_center,Pride Center,3/23/2026,4/6/2026,undergraduate,student_satisfaction,96.1,percentage
+1401,pride_center,Pride Center,2/28/2026,4/17/2026,graduate,center_visits,132.0,visits
+1402,pride_center,Pride Center,3/14/2026,3/26/2026,graduate,event_attendance,24.0,attendees
+1403,pride_center,Pride Center,3/27/2026,5/4/2026,graduate,lgbtq_programs_hosted,6.0,programs
+1404,pride_center,Pride Center,4/3/2026,4/22/2026,graduate,student_satisfaction,95.7,percentage
+1405,pride_center,Pride Center,4/10/2026,4/24/2026,undergraduate,center_visits,174.0,visits
+1406,pride_center,Pride Center,4/22/2026,6/15/2026,undergraduate,event_attendance,412.0,attendees
+1407,pride_center,Pride Center,5/7/2026,5/25/2026,undergraduate,lgbtq_programs_hosted,6.0,programs
+1408,pride_center,Pride Center,4/30/2026,6/20/2026,undergraduate,student_satisfaction,94.9,percentage
+1409,pride_center,Pride Center,4/15/2026,5/23/2026,graduate,center_visits,108.0,visits
+1410,pride_center,Pride Center,5/10/2026,6/4/2026,graduate,event_attendance,47.0,attendees
+1411,pride_center,Pride Center,5/18/2026,6/28/2026,graduate,lgbtq_programs_hosted,5.0,programs
+1412,pride_center,Pride Center,5/27/2026,6/8/2026,graduate,student_satisfaction,93.8,percentage
+1413,pride_center,Pride Center,6/5/2026,6/19/2026,undergraduate,center_visits,82.0,visits
+1414,pride_center,Pride Center,6/24/2026,8/7/2026,undergraduate,event_attendance,143.0,attendees
+1415,pride_center,Pride Center,7/6/2026,7/13/2026,undergraduate,lgbtq_programs_hosted,1.0,programs
+1416,pride_center,Pride Center,7/15/2026,8/24/2026,undergraduate,student_satisfaction,89.6,percentage
+1417,pride_center,Pride Center,6/17/2026,7/30/2026,graduate,center_visits,51.0,visits
+1418,pride_center,Pride Center,7/10/2026,7/18/2026,graduate,event_attendance,8.0,attendees
+1419,pride_center,Pride Center,7/24/2026,8/29/2026,graduate,lgbtq_programs_hosted,2.0,programs
+1420,pride_center,Pride Center,8/3/2026,8/16/2026,graduate,student_satisfaction,91.4,percentage
+1421,pride_center,Pride Center,8/18/2026,10/12/2026,undergraduate,center_visits,738.0,visits
+1422,pride_center,Pride Center,8/27/2026,9/17/2026,undergraduate,event_attendance,167.0,attendees
+1423,pride_center,Pride Center,9/6/2026,10/25/2026,undergraduate,lgbtq_programs_hosted,16.0,programs
+1424,pride_center,Pride Center,9/15/2026,10/3/2026,undergraduate,student_satisfaction,96.4,percentage
+1425,pride_center,Pride Center,8/25/2026,10/8/2026,graduate,center_visits,154.0,visits
+1426,pride_center,Pride Center,9/4/2026,9/30/2026,graduate,event_attendance,56.0,attendees
+1427,pride_center,Pride Center,9/23/2026,11/9/2026,graduate,lgbtq_programs_hosted,7.0,programs
+1428,pride_center,Pride Center,10/5/2026,10/16/2026,graduate,student_satisfaction,95.9,percentage
+1429,pride_center,Pride Center,10/10/2026,11/24/2026,undergraduate,center_visits,546.0,visits
+1430,pride_center,Pride Center,10/25/2026,11/12/2026,undergraduate,event_attendance,138.0,attendees
+1431,pride_center,Pride Center,11/6/2026,12/19/2026,undergraduate,lgbtq_programs_hosted,11.0,programs
+1432,pride_center,Pride Center,11/18/2026,12/7/2026,undergraduate,student_satisfaction,93.6,percentage
+1433,pride_center,Pride Center,10/19/2026,12/15/2026,graduate,center_visits,176.0,visits
+1434,pride_center,Pride Center,11/3/2026,12/5/2026,graduate,event_attendance,49.0,attendees
+1435,pride_center,Pride Center,11/22/2026,12/30/2026,graduate,lgbtq_programs_hosted,4.0,programs
+1436,pride_center,Pride Center,12/4/2026,12/14/2026,graduate,student_satisfaction,92.3,percentage
+1437,pride_center,Pride Center,12/9/2026,12/28/2026,undergraduate,center_visits,87.0,visits
+1438,pride_center,Pride Center,12/16/2026,12/31/2026,graduate,center_visits,17.0,visits

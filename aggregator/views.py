@@ -6,7 +6,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction
 from datetime import datetime
+from django.core.exceptions import PermissionDenied
 from .visuals import *
+from django.shortcuts import get_object_or_404
 
 # Create your views here.
 def home(request):
@@ -28,17 +30,40 @@ def contact_success(request):
 @login_required
 def dashboard(request):
 
-    # Get all metric values belonging to the user's office
+    # Determine whether the user can view other offices
+    can_select_office = (
+        request.user.level == "executive"
+        or request.user.is_superuser
+    )
+
+    # Default to the user's own office
+    selected_office = request.user.office
+    offices = Office.objects.none()
+
+    # Allow executives and superusers to select an office
+    if can_select_office:
+        offices = Office.objects.all().order_by("name")
+        office_id = request.GET.get("office_id")
+
+        if office_id:
+            selected_office = get_object_or_404(
+                Office,
+                pk=office_id
+            )
+
+        elif not selected_office:
+            selected_office = offices.first()
+
+    # Get all metric values belonging to the selected office
     records = MetricValue.objects.none()
     office_name = ""
 
-    if request.user.office:
-        office_name = request.user.office.name
+    if selected_office:
+        office_name = selected_office.name
 
         records = MetricValue.objects.filter(
-            data_record__csv_file__office=request.user.office
+            data_record__csv_file__office=selected_office
         )
-
     # Get selected filters from dashboard.html
     student_level = request.GET.get("student_level")
     start_date = request.GET.get("start_date")
@@ -64,6 +89,13 @@ def dashboard(request):
     # Get the dashboard configuration for the user's office
     dashboard_config = OFFICE_DASHBOARDS.get(office_name, {})
     metrics = OFFICE_METRICS.get(office_name, {})
+    
+    # Generate KPI cards
+    kpis = generate_kpis(
+        records,
+        dashboard_config.get("kpis", []),
+        metrics
+    )
 
     # Get the metrics for each chart
     donut_metric = dashboard_config.get("donut")
@@ -128,10 +160,14 @@ def dashboard(request):
     # Pass visualizations and filters to dashboard.html
     context = {
         "office_name": office_name,
+        "can_select_office": can_select_office,
+        "offices": offices,
+        "selected_office": selected_office,
         "first_chart": first_chart,
         "line_chart": line_chart,
         "secondary_line_chart": secondary_line_chart,
         "horizontal_bar_chart": horizontal_bar_chart,
+        "kpis": kpis,
         "student_level": student_level,
         "start_date": start_date,
         "end_date": end_date,
@@ -145,6 +181,10 @@ def dashboard(request):
 
 @login_required
 def data(request):
+
+    if not request.user.is_superuser and request.user.level not in ["director", "executive"]:
+        raise PermissionDenied
+
     if request.method == "POST":
 
         # Clear all data belonging to the user's office
@@ -169,10 +209,26 @@ def data(request):
 
         # Handle CSV file upload
         uploaded = request.FILES.get("csv_file")
+        comment = request.POST.get("comment", "").strip()
 
         if uploaded:
+            if not request.user.office:
+                messages.error(
+                    request,
+                    "You do not belong to an office."
+                )
+                return redirect("data")
+
             try:
                 records = process_upload(uploaded)
+                # Check if all records belong to the user's office
+                for record in records:
+                    if record["office_name"] != request.user.office.name:
+                        raise ValueError(
+                            f"Invalid office: {record['office_name']}. "
+                            f"You can only upload data for "
+                            f"{request.user.office.name}."
+        )
 
                 if validate_data(records, request.user):
                     print("Data is valid!")
@@ -180,11 +236,21 @@ def data(request):
                     data_to_model(
                         records,
                         request.user,
-                        uploaded.name
+                        uploaded.name,
+                        comment
+                    )
+                    messages.success(
+                        request, "Successfully uploaded data")
+                else:
+                    messages.error(
+                        request,
+                        "Upload failed. The file contains invalid data."
                     )
 
-            except (ValueError, UnicodeDecodeError) as e:
-                print(f"Upload error: {e}")
+            except (ValueError, UnicodeDecodeError, KeyError) as e:
+                messages.error(request, f"Upload error: {e}")
+
+            return redirect("data")
 
     return render(request, "aggregator/data.html")
 
@@ -202,6 +268,7 @@ def upload_record(request):
         student_level = request.POST.get("student_level")
         metric = request.POST.get("metric")
         value = request.POST.get("value")
+        comment = request.POST.get("comment", "").strip()
 
         # Check if metric belongs to the user's office
         if metric not in metrics:
@@ -211,6 +278,50 @@ def upload_record(request):
         # Automatically retrieve the corresponding unit
         unit = METRIC_UNITS[metric]
 
+        records = [
+            {
+                "office_name": office_name,
+                "period_start": period_start,
+                "period_end": period_end,
+                "student_level": student_level,
+                "metric": metric,
+                "value": value,
+                "unit": unit,
+            }
+        ]
+
+        try:
+            # Validate the submitted data
+            if not period_start or not period_end:
+                raise ValueError("Both dates are required.")
+
+            if parse_date(period_start) > parse_date(period_end):
+                raise ValueError("Start date cannot be after end date.")
+
+            if student_level not in ["graduate", "undergraduate"]:
+                raise ValueError("Invalid student level.")
+
+            if value is None or not value.strip():
+                raise ValueError("A metric value is required.")
+
+            if float(value) < 0:
+                raise ValueError("Metric value cannot be negative.")
+
+            # Save the record to the database
+            data_to_model(
+                records,
+                request.user,
+                "Manual Record",
+                comment
+            )
+
+            messages.success(request, "Record uploaded successfully.")
+            return redirect("upload_record")
+
+        except (ValueError, TypeError, KeyError) as e:
+            messages.error(request, f"Upload error: {e}")
+
+
     context = {
         "metrics": metrics,
     }
@@ -219,6 +330,27 @@ def upload_record(request):
 @login_required
 def office(request):
     if request.method == "POST":
+
+         # Clear upload logs belonging to the user's office
+        if request.POST.get("clear_logs") == "true":
+
+            if request.user.office:
+                CSVFile.objects.filter(
+                    office=request.user.office
+                ).update(is_hidden=True)
+
+                messages.success(
+                    request,
+                    "All upload logs have been cleared successfully."
+                )
+            else:
+                messages.error(
+                    request,
+                    "You do not belong to an office."
+                )
+
+            return redirect("office")
+
         if not request.user.is_superuser:
             messages.error(request, "Only administrators can assign users to an office.")
             return redirect("office")
@@ -242,8 +374,24 @@ def office(request):
                 )
                 return redirect("office")
 
-    members = User.objects.filter(office=request.user.office)
-    context = {"members": members}
+    # Retrieve office members and upload logs
+    members = User.objects.none()
+    logs = CSVFile.objects.none()
+
+    if request.user.office:
+        members = User.objects.filter(
+            office=request.user.office
+        )
+
+        logs = CSVFile.objects.filter(
+            office=request.user.office, is_hidden=False
+        ).select_related("user").order_by("-uploaded_at")
+
+    context = {
+        "members": members,
+        "logs": logs,
+    }
+
     if request.user.is_superuser:
         context.update({
             "assignable_users": User.objects.all().order_by("username"),
@@ -257,6 +405,8 @@ def login(request):
 
 @login_required
 def users(request):
+    if not request.user.is_superuser and request.user.level != "executive":
+        raise PermissionDenied
 
     # deal with user deletion or level editing if submit was pressed
     if request.method == "POST":
@@ -348,14 +498,15 @@ def TEST_setup_models(user):
 """
 
 @transaction.atomic
-def data_to_model(data, user, filename):
+def data_to_model(data, user, filename, comment=""):
     #this function should only be called if data is already validated
 
     # Create CSV file object
     new_file = CSVFile(
         filename=filename,
         office=user.office,
-        user=user
+        user=user,
+        comment=comment
     )
     new_file.save()
 
@@ -366,6 +517,10 @@ def data_to_model(data, user, filename):
     }
 
     for record in data:
+
+        # skip records with empty metric values
+        if record["value"] is None or str(record["value"]).strip() == "":
+            continue
 
         # Create data record
         new_record = DataRecord(
@@ -417,7 +572,6 @@ def validate_data(data, user):
     office_metrics = list(
         user.office.metrics.values_list("name", flat=True)
     )
-    print("OFFICE METRICS: ", office_metrics)
 
     for record in data:
 

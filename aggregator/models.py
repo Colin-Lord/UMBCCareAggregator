@@ -17,6 +17,18 @@ class User(AbstractUser): #custom user model setup to sign in with email
         blank=True,
     )
 
+    LEVEL_CHOICES = [
+        ("staff", "Staff"),
+        ("director", "Director"),
+        ("executive", "Executive"),
+    ]
+
+    level = models.CharField(
+        max_length=20,
+        choices=LEVEL_CHOICES,
+        default="staff",
+    )
+    
     USERNAME_FIELD = 'email'
 
     REQUIRED_FIELDS = ['username']
@@ -25,6 +37,8 @@ class User(AbstractUser): #custom user model setup to sign in with email
 class CSVFile(models.Model):
     filename = models.CharField(max_length=255)
     uploaded_at = models.DateTimeField(auto_now_add=True)
+    comment = models.TextField(blank=True, default="")
+    is_hidden = models.BooleanField(default=False)
 
     #foreign keys
     office = models.ForeignKey(
