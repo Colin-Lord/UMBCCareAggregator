@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 from django.test import TestCase
 from django.contrib.auth import get_user_model
@@ -39,7 +41,7 @@ class DataUploadTests(TestCase):
         self.client.force_login(self.user)
 
         # Create test data for file uploads
-    def create_upload_file(self, office_name, file_type):
+    def create_upload_file(self, office_name, file_type, row_count=1):
         record = {
             "record_id": 1,
             "office_id": office_name.lower().replace(" ", "_"),
@@ -53,14 +55,15 @@ class DataUploadTests(TestCase):
         }
 
         if file_type == "csv":
-            content = ",".join(record.keys()) + "\n"
-            content += ",".join(
-                str(value) for value in record.values()
-            ) + "\n"
+            content = io.StringIO()
+            writer = csv.DictWriter(content, fieldnames=list(record))
+            writer.writeheader()
+            for record_id in range(1, row_count + 1):
+                writer.writerow({**record, "record_id": record_id})
 
             return SimpleUploadedFile(
                 "test_data.csv",
-                content.encode("utf-8"),
+                content.getvalue().encode("utf-8"),
                 content_type="text/csv"
             )
 
@@ -103,6 +106,25 @@ class DataUploadTests(TestCase):
         self.assertEqual(DataRecord.objects.count(), 1)
         self.assertEqual(MetricValue.objects.count(), 1)
 
+
+    def test_csv_stores_5000_rows(self):
+        row_count = 5000
+        uploaded = self.create_upload_file(
+            self.office.name, "csv", row_count=row_count
+        )
+
+        response = self.client.post(reverse("data"), {"csv_file": uploaded}, follow=True)
+
+        self.assertRedirects(response, reverse("data"))
+        self.assertContains(response, "Successfully uploaded data")
+        stored_file = CSVFile.objects.get(filename="test_data.csv", office=self.office)
+        self.assertEqual(DataRecord.objects.filter(csv_file=stored_file).count(), row_count)
+        self.assertEqual(
+            MetricValue.objects.filter(data_record__csv_file=stored_file).count(),
+            row_count,
+        )
+        response = self.client.get(reverse("dashboard"))
+        self.assertContains(response, f"{self.office.name} Dashboard")
 
     def test_json_correct_office(self):
         uploaded = self.create_upload_file(
